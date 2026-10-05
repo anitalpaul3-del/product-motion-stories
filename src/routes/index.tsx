@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import projectOrbit from "@/assets/project-orbit.jpg";
 import projectPulse from "@/assets/project-pulse.jpg";
@@ -76,6 +76,170 @@ function Wordmark() {
   );
 }
 
+type TrailPoint = { x: number; y: number; time: number; speed: number };
+
+function FluidCursor() {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
+    if (!canvas || !context || !window.matchMedia("(pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    let width = window.innerWidth;
+    let height = window.innerHeight;
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5);
+    let targetX = width / 2;
+    let targetY = height / 2;
+    let cursorX = targetX;
+    let cursorY = targetY;
+    let previousX = targetX;
+    let previousY = targetY;
+    let cursorSpeed = 0;
+    let cursorActive = false;
+    let frame = 0;
+    const points: TrailPoint[] = [];
+    const ripples: Array<{ x: number; y: number; time: number }> = [];
+    const styles = window.getComputedStyle(document.documentElement);
+    const liquidColor = styles.getPropertyValue("--primary").trim();
+    const highlightColor = styles.getPropertyValue("--foreground").trim();
+
+    const resize = () => {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * pixelRatio);
+      canvas.height = Math.round(height * pixelRatio);
+      context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    };
+
+    const move = (event: PointerEvent) => {
+      if (event.pointerType === "touch") return;
+      targetX = event.clientX;
+      targetY = event.clientY;
+      cursorActive = true;
+      const dx = targetX - previousX;
+      const dy = targetY - previousY;
+      cursorSpeed = Math.min(Math.hypot(dx, dy), 40);
+      if (Math.hypot(dx, dy) > 2) points.push({ x: targetX, y: targetY, time: performance.now(), speed: cursorSpeed });
+      previousX = targetX;
+      previousY = targetY;
+      if (points.length > 36) points.splice(0, points.length - 36);
+    };
+
+    const ripple = (event: PointerEvent) => {
+      if (event.pointerType !== "touch") ripples.push({ x: event.clientX, y: event.clientY, time: performance.now() });
+    };
+
+    const drawTrail = (trail: TrailPoint[]) => {
+      if (trail.length < 2) return;
+      context.beginPath();
+      context.moveTo(trail[0].x, trail[0].y);
+      for (let index = 1; index < trail.length - 1; index += 1) {
+        const current = trail[index];
+        const next = trail[index + 1];
+        context.quadraticCurveTo(current.x, current.y, (current.x + next.x) / 2, (current.y + next.y) / 2);
+      }
+      const last = trail[trail.length - 1];
+      context.lineTo(last.x, last.y);
+      context.lineCap = "round";
+      context.lineJoin = "round";
+      context.shadowColor = liquidColor;
+      context.shadowBlur = 24;
+      context.globalCompositeOperation = "lighter";
+      context.strokeStyle = liquidColor;
+      context.globalAlpha = 0.2;
+      context.lineWidth = 34;
+      context.stroke();
+      context.globalAlpha = 0.48;
+      context.lineWidth = 15;
+      context.stroke();
+      context.shadowBlur = 10;
+      context.strokeStyle = highlightColor;
+      context.globalAlpha = 0.58;
+      context.lineWidth = 2;
+      context.stroke();
+      context.shadowBlur = 0;
+    };
+
+    const render = (now: number) => {
+      context.clearRect(0, 0, width, height);
+      cursorX += (targetX - cursorX) * 0.34;
+      cursorY += (targetY - cursorY) * 0.34;
+      cursorSpeed *= 0.88;
+
+      const livePoints = points.filter((point) => now - point.time < 780);
+      points.splice(0, points.length - livePoints.length);
+      drawTrail(livePoints);
+
+      context.globalCompositeOperation = "lighter";
+      for (const point of livePoints) {
+        const age = (now - point.time) / 780;
+        const radius = 4 + Math.min(point.speed * 0.22, 8) * (1 - age);
+        const glow = context.createRadialGradient(point.x, point.y, 0, point.x, point.y, radius * 3.2);
+        glow.addColorStop(0, liquidColor);
+        glow.addColorStop(1, "transparent");
+        context.globalAlpha = 0.26 * (1 - age);
+        context.fillStyle = glow;
+        context.beginPath();
+        context.arc(point.x, point.y, radius * 3.2, 0, Math.PI * 2);
+        context.fill();
+      }
+
+      for (let index = ripples.length - 1; index >= 0; index -= 1) {
+        const age = (now - ripples[index].time) / 720;
+        if (age >= 1) {
+          ripples.splice(index, 1);
+          continue;
+        }
+        context.beginPath();
+        context.ellipse(ripples[index].x, ripples[index].y, 8 + age * 44, 5 + age * 27, 0, 0, Math.PI * 2);
+        context.strokeStyle = highlightColor;
+        context.globalAlpha = (1 - age) * 0.62;
+        context.lineWidth = 2;
+        context.stroke();
+      }
+
+      if (cursorActive) {
+        context.save();
+        context.translate(cursorX, cursorY);
+        context.rotate(Math.atan2(targetY - previousY, targetX - previousX));
+        const stretch = 1 + Math.min(cursorSpeed * 0.018, 0.48);
+        context.scale(stretch, 1 / Math.sqrt(stretch));
+        const blob = context.createRadialGradient(-3, -4, 0, 0, 0, 22);
+        blob.addColorStop(0, highlightColor);
+        blob.addColorStop(0.32, liquidColor);
+        blob.addColorStop(1, "transparent");
+        context.globalAlpha = 0.82;
+        context.fillStyle = blob;
+        context.beginPath();
+        context.arc(0, 0, 22, 0, Math.PI * 2);
+        context.fill();
+        context.restore();
+      }
+
+      context.globalAlpha = 1;
+      context.globalCompositeOperation = "source-over";
+      frame = window.requestAnimationFrame(render);
+    };
+
+    resize();
+    frame = window.requestAnimationFrame(render);
+    window.addEventListener("pointermove", move, { passive: true });
+    window.addEventListener("pointerdown", ripple, { passive: true });
+    window.addEventListener("pointerleave", () => { cursorActive = false; });
+    window.addEventListener("resize", resize, { passive: true });
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("pointermove", move);
+      window.removeEventListener("pointerdown", ripple);
+      window.removeEventListener("resize", resize);
+    };
+  }, []);
+
+  return <canvas ref={canvasRef} className="fluid-cursor" aria-hidden="true" />;
+}
+
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -99,7 +263,11 @@ function Portfolio() {
   }, []);
 
   return (
-    <main id="top" className="overflow-clip bg-background text-foreground">
+    <main id="top" className="relative isolate overflow-clip bg-background text-foreground">
+      <div className="ambient-brand" aria-hidden="true">
+        <div className="ambient-logo-motion"><img src={logoAsset.url} alt="" width={1254} height={1254} className="ambient-logo" /></div>
+      </div>
+      <div className="portfolio-content">
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-8 md:pt-6">
         <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-border bg-nav/90 px-3 py-2 shadow-nav backdrop-blur-xl md:px-4">
           <Wordmark />
@@ -223,6 +391,8 @@ function Portfolio() {
           </footer>
         </div>
       </section>
+      </div>
+      <FluidCursor />
     </main>
   );
 }
