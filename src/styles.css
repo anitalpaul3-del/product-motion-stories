@@ -68,6 +68,12 @@ body { margin: 0; background: var(--color-background); color: var(--color-foregr
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
+.portfolio-content { position: relative; z-index: 1; }
+.ambient-brand { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.ambient-logo-motion { position: absolute; top: 50%; left: 50%; width: min(78vw, 940px); aspect-ratio: 1; opacity: .1; mix-blend-mode: screen; animation: ambient-logo-float 18s ease-in-out infinite; }
+.ambient-logo { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 46px color-mix(in oklab, var(--primary) 34%, transparent)); animation: ambient-logo-turn 36s linear infinite; }
+.fluid-cursor { position: fixed; z-index: 80; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
 .hero-stage {
   background-image:
     linear-gradient(to right, color-mix(in oklab, var(--border) 42%, transparent) 1px, transparent 1px),
@@ -127,12 +133,16 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(22px); } }
 @keyframes beam-drift { to { transform: translateX(-12%) skewX(-18deg); opacity: .45; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes ambient-logo-float { 0%, 100% { transform: translate(-45%, -47%) scale(.92); } 50% { transform: translate(-53%, -53%) scale(1.04); } }
+@keyframes ambient-logo-turn { 0% { rotate: -7deg; filter: brightness(.85) saturate(.9); } 50% { rotate: 7deg; filter: brightness(1.3) saturate(1.2); } 100% { rotate: -7deg; filter: brightness(.85) saturate(.9); } }
 
 @media (max-width: 767px) {
   .hero-stage { background-size: 44px 44px; }
   .hero-logo-slices { width: min(112vw, 550px); margin-left: -6vw; }
   .hero-crosshair { display: none; }
   .contact-beam { width: 100%; right: -55%; }
+  .ambient-logo-motion { width: 120vw; opacity: .07; }
+  .fluid-cursor { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {
