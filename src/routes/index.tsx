@@ -319,11 +319,15 @@ function Portfolio() {
       <section className="hero-stage relative min-h-[100svh] overflow-hidden px-5 pb-8 pt-28 md:px-10 md:pb-10 md:pt-32">
         <div className="hero-scan" aria-hidden="true" />
         <div className="hero-noise" aria-hidden="true" />
+        <div className="hero-bg-logo" aria-hidden="true">
+          <img src={logoAsset.url} alt="" width={1254} height={1254} />
+        </div>
         <div className="relative z-10 mx-auto flex min-h-[calc(100svh-9rem)] max-w-7xl flex-col justify-between">
           <div className="flex items-center justify-between font-mono text-[10px] uppercase text-muted-foreground md:text-xs">
             <span className="hero-meta">Motion graphics designer</span><span className="hero-meta">Showreel / 2026</span>
           </div>
           <div className="hero-lockup relative mx-auto w-full max-w-5xl">
+            <div className="hero-logo-halo" aria-hidden="true" />
             <div className="hero-logo-slices" aria-label="Ultimate Visual">
               <div className="logo-slice logo-slice-one"><img src={logoAsset.url} alt="" width={1254} height={1254} /></div>
               <div className="logo-slice logo-slice-two"><img src={logoAsset.url} alt="" width={1254} height={1254} /></div>
