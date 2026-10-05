@@ -159,7 +159,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .hero-logo-slices { width: min(112vw, 550px); margin-left: -6vw; }
   .hero-crosshair { display: none; }
   .contact-beam { width: 100%; right: -55%; }
-  .ambient-logo-motion { width: 120vw; opacity: .07; }
+  .ambient-logo-motion { width: 120vw; opacity: .26; }
   .fluid-cursor { display: none; }
 }
 
