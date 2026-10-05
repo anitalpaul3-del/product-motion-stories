@@ -1,24 +1,25 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import projectOrbit from "@/assets/project-orbit.jpg";
 import projectPulse from "@/assets/project-pulse.jpg";
 import projectFlux from "@/assets/project-flux.jpg";
 import projectForm from "@/assets/project-form.jpg";
+import logoAsset from "@/assets/ultimate-visual-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Jose Parker — Motion Graphics Designer" },
+      { title: "Ultimate Visual — Motion Graphics Designer" },
       {
         name: "description",
-        content: "Portfolio of Jose Parker, an independent motion graphics designer creating title sequences, brand films, and expressive moving images.",
+        content: "Ultimate Visual is a motion graphics studio creating cinematic title sequences, brand films, and expressive moving images.",
       },
-      { property: "og:title", content: "Jose Parker — Motion Graphics Designer" },
+      { property: "og:title", content: "Ultimate Visual — Motion Graphics Designer" },
       {
         property: "og:description",
-        content: "Selected motion design, title sequences, and visual identities by Jose Parker.",
+        content: "Selected motion design, title sequences, and visual identities by Ultimate Visual.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -68,15 +69,34 @@ const projects = [
 
 function Wordmark() {
   return (
-    <a href="#top" className="flex items-center gap-2.5 font-semibold" aria-label="Jose Parker, home">
-      <span className="grid size-8 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">JP</span>
-      <span>Jose Parker</span>
+    <a href="#top" className="flex items-center gap-2.5 font-semibold uppercase" aria-label="Ultimate Visual, home">
+      <img src={logoAsset.url} alt="" width={40} height={40} className="size-10 object-cover" />
+      <span className="hidden sm:inline">Ultimate Visual</span>
     </a>
   );
 }
 
 function Portfolio() {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const elements = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add("is-visible")),
+      { threshold: 0.12 },
+    );
+    elements.forEach((element) => observer.observe(element));
+
+    const onScroll = () => {
+      document.documentElement.style.setProperty("--scroll-y", `${window.scrollY}px`);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, []);
 
   return (
     <main id="top" className="overflow-clip bg-background text-foreground">
@@ -88,7 +108,7 @@ function Portfolio() {
             <a className="nav-link" href="#about">About</a>
             <a className="nav-link" href="#contact">Contact</a>
           </div>
-          <a href="mailto:hello@joseparker.studio" className="hidden rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase text-primary-foreground transition-transform hover:scale-[1.03] md:block">
+          <a href="#contact" className="cta-glow hidden rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase text-primary-foreground md:block">
             Start a project
           </a>
           <button className="grid size-10 place-items-center rounded-full border border-border md:hidden" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
@@ -104,29 +124,26 @@ function Portfolio() {
         )}
       </header>
 
-      <section className="hero-grid relative flex min-h-[94svh] flex-col justify-between px-5 pb-7 pt-32 md:px-10 md:pb-10 md:pt-40">
-        <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="hero-orbit hero-orbit-one" />
-          <div className="hero-orbit hero-orbit-two" />
-          <div className="hero-disc"><span>PLAY</span><span>REEL</span></div>
-        </div>
-        <div className="relative z-10 mx-auto w-full max-w-7xl">
-          <div className="mb-8 flex items-center gap-3 text-xs font-medium uppercase text-muted-foreground">
-            <span className="status-dot" /> Available for select projects · 2026
+      <section className="hero-stage relative min-h-[100svh] overflow-hidden px-5 pb-8 pt-28 md:px-10 md:pb-10 md:pt-32">
+        <div className="hero-scan" aria-hidden="true" />
+        <div className="hero-noise" aria-hidden="true" />
+        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-9rem)] max-w-7xl flex-col justify-between">
+          <div className="flex items-center justify-between font-mono text-[10px] uppercase text-muted-foreground md:text-xs">
+            <span className="hero-meta">Motion graphics designer</span><span className="hero-meta">Showreel / 2026</span>
           </div>
-          <h1 className="hero-title max-w-6xl font-semibold uppercase leading-[0.84]">
-            Motion with
-            <span className="block text-primary">meaning.</span>
-          </h1>
-        </div>
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col items-start justify-between gap-8 md:flex-row md:items-end">
-          <p className="max-w-md text-lg leading-relaxed text-muted-foreground md:text-xl">
-            Independent motion designer crafting expressive brand films, title sequences and kinetic worlds.
-          </p>
-          <a href="#work" className="group flex items-center gap-3 text-xs font-semibold uppercase">
-            Selected work
-            <span className="grid size-11 place-items-center rounded-full border border-border transition-colors group-hover:bg-primary group-hover:text-primary-foreground"><ArrowDown size={17} /></span>
-          </a>
+          <div className="hero-lockup relative mx-auto w-full max-w-5xl">
+            <div className="hero-logo-slices" aria-label="Ultimate Visual">
+              <div className="logo-slice logo-slice-one"><img src={logoAsset.url} alt="" width={1254} height={1254} /></div>
+              <div className="logo-slice logo-slice-two"><img src={logoAsset.url} alt="" width={1254} height={1254} /></div>
+              <div className="logo-slice logo-slice-three"><img src={logoAsset.url} alt="" width={1254} height={1254} /></div>
+              <img className="hero-logo-base" src={logoAsset.url} alt="Ultimate Visual — Motion Graphics Designer" width={1254} height={1254} />
+            </div>
+            <div className="hero-crosshair hero-crosshair-left" aria-hidden="true" /><div className="hero-crosshair hero-crosshair-right" aria-hidden="true" />
+          </div>
+          <div className="flex items-end justify-between gap-6">
+            <p className="hero-copy max-w-sm text-base leading-relaxed text-muted-foreground md:text-lg">Turning imagination into cinematic motion, one frame at a time.</p>
+            <a href="#work" className="group flex shrink-0 items-center gap-3 text-xs font-semibold uppercase">Explore work<span className="grid size-11 place-items-center rounded-full border border-border transition-colors group-hover:bg-primary group-hover:text-primary-foreground"><ArrowDown size={17} /></span></a>
+          </div>
         </div>
       </section>
 
@@ -142,7 +159,7 @@ function Portfolio() {
 
       <section id="work" className="px-5 py-24 md:px-10 md:py-36">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-14 flex items-end justify-between border-b border-border pb-6 md:mb-20">
+          <div data-reveal="mask" className="reveal-mask mb-14 flex items-end justify-between border-b border-border pb-6 md:mb-20">
             <div>
               <p className="section-label">01 / Selected work</p>
               <h2 className="mt-4 text-4xl font-semibold md:text-6xl">Frames that move.</h2>
@@ -151,8 +168,8 @@ function Portfolio() {
           </div>
           <div className="grid gap-x-6 gap-y-16 md:grid-cols-12 md:gap-y-24">
             {projects.map((project) => (
-              <article key={project.title} className={`project group ${project.className}`}>
-                <a href={`mailto:hello@joseparker.studio?subject=${encodeURIComponent(`Project inquiry inspired by ${project.title}`)}`} aria-label={`Ask about ${project.title}`}>
+              <article data-reveal="stagger" key={project.title} className={`project reveal-up group ${project.className}`}>
+                <a href="#contact" aria-label={`Ask about ${project.title}`}>
                   <div className="project-image relative overflow-hidden bg-secondary">
                     <img src={project.image} alt={project.alt} width={1408} height={1008} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]" />
                     <span className="absolute right-4 top-4 grid size-12 translate-y-2 place-items-center rounded-full bg-primary text-primary-foreground opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"><ArrowUpRight size={19} /></span>
@@ -172,13 +189,11 @@ function Portfolio() {
       </section>
 
       <section id="about" className="border-y border-border bg-panel px-5 py-24 md:px-10 md:py-36">
-        <div className="mx-auto grid max-w-7xl gap-16 md:grid-cols-12">
+        <div data-reveal="fade" className="reveal-up mx-auto grid max-w-7xl gap-16 md:grid-cols-12">
           <div className="md:col-span-4">
             <p className="section-label">02 / About</p>
-            <div className="mt-10 aspect-square max-w-sm overflow-hidden rounded-full border border-border p-5">
-              <div className="about-kinetic grid h-full w-full place-items-center rounded-full bg-primary text-center text-primary-foreground">
-                <span className="text-6xl font-bold leading-none">J<br />P</span>
-              </div>
+            <div className="brand-emblem mt-10 aspect-square max-w-sm overflow-hidden border border-border">
+              <img src={logoAsset.url} alt="Ultimate Visual logo" width={1254} height={1254} loading="lazy" className="h-full w-full object-cover" />
             </div>
           </div>
           <div className="md:col-span-8">
@@ -187,22 +202,22 @@ function Portfolio() {
             </p>
             <div className="mt-16 grid gap-10 border-t border-border pt-8 sm:grid-cols-2">
               <div><p className="font-mono text-xs uppercase text-muted-foreground">Capabilities</p><p className="mt-4 leading-8">Creative direction<br />2D &amp; 3D motion<br />Title design<br />Brand films</p></div>
-              <div><p className="font-mono text-xs uppercase text-muted-foreground">Selected clients</p><p className="mt-4 leading-8">Nike · Spotify<br />Google · Adidas<br />A24 · Netflix<br />Independent studios</p></div>
+              <div><p className="font-mono text-xs uppercase text-muted-foreground">Approach</p><p className="mt-4 leading-8">Concept first<br />Frame by frame<br />Sound in sync<br />Detail obsessed</p></div>
             </div>
           </div>
         </div>
       </section>
 
       <section id="contact" className="relative overflow-hidden px-5 py-28 md:px-10 md:py-44">
-        <div className="contact-ring" aria-hidden="true" />
-        <div className="relative z-10 mx-auto max-w-7xl">
+        <div className="contact-beam" aria-hidden="true" />
+        <div data-reveal="fade" className="reveal-up relative z-10 mx-auto max-w-7xl">
           <p className="section-label">03 / Get in touch</p>
           <h2 className="mt-8 max-w-5xl text-6xl font-semibold leading-[0.9] md:text-8xl lg:text-9xl">Have a story<br />to set in <span className="text-primary">motion?</span></h2>
-          <a href="mailto:hello@joseparker.studio" className="mt-14 inline-flex items-center gap-4 border-b border-primary pb-2 text-xl font-medium md:text-3xl">
-            hello@joseparker.studio <ArrowUpRight />
+          <a href="mailto:hello@ultimatevisual.studio" className="contact-link mt-14 inline-flex items-center gap-4 border-b border-primary pb-2 text-xl font-medium md:text-3xl">
+            hello@ultimatevisual.studio <ArrowUpRight />
           </a>
           <footer className="mt-28 flex flex-col justify-between gap-6 border-t border-border pt-6 font-mono text-xs uppercase text-muted-foreground md:flex-row">
-            <span>© 2026 Jose Parker</span>
+            <span>© 2026 Ultimate Visual</span>
             <div className="flex gap-6"><a className="hover:text-foreground" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a><a className="hover:text-foreground" href="https://www.behance.net/" target="_blank" rel="noreferrer">Behance</a><a className="hover:text-foreground" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a></div>
             <a className="hover:text-foreground" href="#top">Back to top ↑</a>
           </footer>

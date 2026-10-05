@@ -43,8 +43,8 @@
   --card-foreground: oklch(0.97 0.008 100);
   --popover: oklch(0.13 0.005 100);
   --popover-foreground: oklch(0.97 0.008 100);
-  --primary: oklch(0.92 0.25 122);
-  --primary-foreground: oklch(0.12 0.02 120);
+  --primary: oklch(0.81 0.16 214);
+  --primary-foreground: oklch(0.1 0.03 250);
   --secondary: oklch(0.17 0.006 100);
   --secondary-foreground: oklch(0.97 0.008 100);
   --muted: oklch(0.17 0.006 100);
@@ -55,7 +55,7 @@
   --destructive-foreground: oklch(0.98 0 0);
   --border: oklch(0.3 0.008 100 / 0.65);
   --input: oklch(0.25 0.008 100);
-  --ring: oklch(0.92 0.25 122);
+  --ring: oklch(0.81 0.16 214);
   --nav: oklch(0.12 0.004 100);
   --panel: oklch(0.135 0.006 100);
   --shadow-nav: 0 12px 40px oklch(0 0 0 / 0.45);
@@ -68,45 +68,71 @@ body { margin: 0; background: var(--color-background); color: var(--color-foregr
 a { color: inherit; text-decoration: none; }
 button, a { -webkit-tap-highlight-color: transparent; }
 
-.hero-grid {
+.hero-stage {
   background-image:
     linear-gradient(to right, color-mix(in oklab, var(--border) 42%, transparent) 1px, transparent 1px),
     linear-gradient(to bottom, color-mix(in oklab, var(--border) 42%, transparent) 1px, transparent 1px);
   background-size: 72px 72px;
 }
-.hero-grid::after {
+.hero-stage::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(circle at 69% 47%, transparent 0, var(--background) 57%);
+  background: radial-gradient(ellipse at center, transparent 0, var(--background) 72%);
 }
-.hero-title { font-size: clamp(4.25rem, 10.8vw, 10rem); letter-spacing: 0; }
 .nav-link { position: relative; }
 .nav-link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -5px; height: 2px; background: var(--primary); transform: scaleX(0); transform-origin: right; transition: transform 250ms ease; }
 .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
-.status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 16px var(--primary); animation: pulse-dot 2s ease-in-out infinite; }
-.hero-orbit { position: absolute; z-index: 1; border: 2px solid color-mix(in oklab, var(--primary) 70%, transparent); border-radius: 50%; }
-.hero-orbit-one { width: min(50vw, 680px); aspect-ratio: 1; right: 3vw; top: 17%; animation: orbit-float 9s ease-in-out infinite; }
-.hero-orbit-two { width: min(37vw, 500px); aspect-ratio: 1; right: 10vw; top: 25%; border-color: color-mix(in oklab, var(--foreground) 28%, transparent); animation: orbit-float 7s ease-in-out infinite reverse; }
-.hero-disc { position: absolute; z-index: 2; right: clamp(10%, 18vw, 24%); top: 37%; display: flex; width: clamp(120px, 15vw, 210px); aspect-ratio: 1; flex-direction: column; align-items: center; justify-content: center; border-radius: 50%; background: var(--primary); color: var(--primary-foreground); font-size: clamp(1.2rem, 2vw, 2rem); font-weight: 700; line-height: .9; box-shadow: 0 0 70px color-mix(in oklab, var(--primary) 30%, transparent); animation: disc-drift 6s ease-in-out infinite; }
+.hero-scan { position: absolute; z-index: 3; inset: 0 auto 0 -20%; width: 22%; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary) 13%, transparent), transparent); transform: skewX(-12deg); animation: scan 5.5s cubic-bezier(.7,0,.25,1) infinite; }
+.hero-noise { position: absolute; inset: 0; z-index: 2; opacity: .18; pointer-events: none; background-image: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in oklab, var(--foreground) 8%, transparent) 4px); }
+.hero-lockup { transform: translateY(calc(var(--scroll-y, 0px) * .1)); }
+.hero-logo-slices { position: relative; margin-inline: auto; width: min(78vw, 660px); aspect-ratio: 1; filter: drop-shadow(0 0 28px color-mix(in oklab, var(--primary) 16%, transparent)); animation: logo-enter 1.25s cubic-bezier(.16,1,.3,1) both; }
+.hero-logo-base, .logo-slice, .logo-slice img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.hero-logo-base { animation: logo-breathe 6s ease-in-out infinite; }
+.logo-slice { z-index: 2; overflow: hidden; pointer-events: none; }
+.logo-slice-one { clip-path: inset(16% 0 65% 0); animation: slice-one 4.8s steps(1) infinite; }
+.logo-slice-two { clip-path: inset(47% 0 40% 0); animation: slice-two 5.7s steps(1) infinite; }
+.logo-slice-three { clip-path: inset(72% 0 13% 0); animation: slice-three 6.3s steps(1) infinite; }
+.hero-crosshair { position: absolute; top: 50%; width: clamp(30px, 8vw, 120px); height: 1px; background: var(--primary); opacity: .5; }
+.hero-crosshair::after { content: ""; position: absolute; right: 0; top: -4px; width: 1px; height: 9px; background: var(--primary); }
+.hero-crosshair-left { left: 0; animation: crosshair-left 1.1s .4s both; }
+.hero-crosshair-right { right: 0; transform: rotate(180deg); animation: crosshair-right 1.1s .4s both; }
+.hero-meta { animation: fade-up .8s .6s both; }
+.hero-copy { animation: fade-up .8s .85s both; }
+.cta-glow { transition: transform 250ms ease, box-shadow 250ms ease; }
+.cta-glow:hover { transform: translateY(-2px); box-shadow: 0 0 28px color-mix(in oklab, var(--primary) 42%, transparent); }
 .marquee { overflow: hidden; }
 .marquee-track { display: flex; width: max-content; animation: marquee 20s linear infinite; }
 .section-label { font-family: var(--font-mono); font-size: .72rem; text-transform: uppercase; color: var(--muted-foreground); }
 .project-image { aspect-ratio: 1.38 / 1; }
-.about-kinetic { animation: slow-spin 16s linear infinite; }
-.contact-ring { position: absolute; width: min(58vw, 820px); aspect-ratio: 1; border: 2px solid color-mix(in oklab, var(--primary) 55%, transparent); border-radius: 50%; right: -15%; top: 12%; box-shadow: inset 0 0 90px color-mix(in oklab, var(--primary) 8%, transparent), 0 0 90px color-mix(in oklab, var(--primary) 8%, transparent); }
+.brand-emblem img { transition: transform .8s cubic-bezier(.16,1,.3,1), filter .8s ease; }
+.brand-emblem:hover img { transform: scale(1.07); filter: saturate(1.2) brightness(1.08); }
+.contact-beam { position: absolute; right: -12%; top: 12%; width: 65%; height: 76%; transform: skewX(-18deg); background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary) 9%, transparent), transparent); filter: blur(10px); animation: beam-drift 7s ease-in-out infinite alternate; }
+.contact-link { transition: color 250ms ease, filter 250ms ease; }
+.contact-link:hover { color: var(--primary); filter: drop-shadow(0 0 12px color-mix(in oklab, var(--primary) 50%, transparent)); }
+.reveal-up { opacity: 0; transform: translateY(72px); transition: opacity .9s ease, transform 1.1s cubic-bezier(.16,1,.3,1); }
+.reveal-up.is-visible { opacity: 1; transform: translateY(0); }
+.reveal-mask { clip-path: inset(0 0 100% 0); transform: translateY(28px); transition: clip-path 1s cubic-bezier(.16,1,.3,1), transform 1s cubic-bezier(.16,1,.3,1); }
+.reveal-mask.is-visible { clip-path: inset(0); transform: translateY(0); }
+.project:nth-child(2) { transition-delay: 120ms; }
+.project:nth-child(3) { transition-delay: 180ms; }
+.project:nth-child(4) { transition-delay: 260ms; }
 
-@keyframes pulse-dot { 50% { opacity: .45; transform: scale(.8); } }
-@keyframes orbit-float { 50% { transform: translate3d(-20px, 24px, 0) rotate(7deg); } }
-@keyframes disc-drift { 50% { transform: translate3d(12px, -16px, 0) rotate(7deg); } }
+@keyframes logo-enter { from { opacity: 0; transform: scale(.72); filter: blur(18px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
+@keyframes logo-breathe { 50% { transform: scale(1.018); filter: brightness(1.12); } }
+@keyframes slice-one { 4%, 7% { transform: translateX(20px); filter: hue-rotate(32deg); } 8% { transform: none; } }
+@keyframes slice-two { 42%, 45% { transform: translateX(-24px); filter: brightness(1.5); } 46% { transform: none; } }
+@keyframes slice-three { 74%, 77% { transform: translateX(16px); filter: hue-rotate(-24deg); } 78% { transform: none; } }
+@keyframes scan { 0%, 22% { transform: translateX(-20vw) skewX(-12deg); } 70%, 100% { transform: translateX(140vw) skewX(-12deg); } }
+@keyframes crosshair-left { from { transform: translateX(-80px); opacity: 0; } }
+@keyframes crosshair-right { from { transform: translateX(80px) rotate(180deg); opacity: 0; } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(22px); } }
+@keyframes beam-drift { to { transform: translateX(-12%) skewX(-18deg); opacity: .45; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes slow-spin { to { transform: rotate(360deg); } }
 
 @media (max-width: 767px) {
-  .hero-grid { background-size: 44px 44px; }
-  .hero-grid::after { background: linear-gradient(to bottom, transparent 45%, var(--background) 78%); }
-  .hero-orbit-one { width: 78vw; right: -23vw; top: 30%; }
-  .hero-orbit-two { width: 58vw; right: -5vw; top: 35%; }
-  .hero-disc { right: 8%; top: 42%; }
-  .contact-ring { width: 90vw; right: -48%; top: 26%; }
+  .hero-stage { background-size: 44px 44px; }
+  .hero-logo-slices { width: min(112vw, 550px); margin-left: -6vw; }
+  .hero-crosshair { display: none; }
+  .contact-beam { width: 100%; right: -55%; }
 }
 
 @media (prefers-reduced-motion: reduce) {
