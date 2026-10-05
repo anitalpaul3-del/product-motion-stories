@@ -90,7 +90,21 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-scan { position: absolute; z-index: 3; inset: 0 auto 0 -20%; width: 22%; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary) 13%, transparent), transparent); transform: skewX(-12deg); animation: scan 5.5s cubic-bezier(.7,0,.25,1) infinite; }
 .hero-noise { position: absolute; inset: 0; z-index: 2; opacity: .18; pointer-events: none; background-image: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in oklab, var(--foreground) 8%, transparent) 4px); }
 .hero-lockup { transform: translateY(calc(var(--scroll-y, 0px) * .1)); }
-.hero-logo-slices { position: relative; margin-inline: auto; width: min(78vw, 660px); aspect-ratio: 1; filter: drop-shadow(0 0 28px color-mix(in oklab, var(--primary) 16%, transparent)); animation: logo-enter 1.25s cubic-bezier(.16,1,.3,1) both; }
+.hero-bg-logo {
+  position: absolute; z-index: 1; top: 50%; left: 50%; width: min(118vw, 1150px); aspect-ratio: 1;
+  transform: translate(-50%, -50%); pointer-events: none; mix-blend-mode: screen;
+  filter: blur(1px) saturate(1.05); opacity: .26;
+  -webkit-mask-image: radial-gradient(circle at center, #000 0%, #000 40%, transparent 70%);
+  mask-image: radial-gradient(circle at center, #000 0%, #000 40%, transparent 70%);
+  animation: hero-bg-drift 18s ease-in-out infinite;
+}
+.hero-bg-logo img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.hero-logo-halo {
+  position: absolute; inset: -18%; pointer-events: none; mix-blend-mode: screen; border-radius: 50%;
+  background: radial-gradient(circle at center, color-mix(in oklab, var(--primary) 26%, transparent) 0%, transparent 62%);
+  filter: blur(28px); animation: halo-breathe 6s ease-in-out infinite;
+}
+.hero-logo-slices { position: relative; margin-inline: auto; width: min(78vw, 660px); aspect-ratio: 1; mix-blend-mode: screen; animation: logo-enter 1.25s cubic-bezier(.16,1,.3,1) both; }
 .hero-logo-base, .logo-slice, .logo-slice img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .hero-logo-base { animation: logo-breathe 6s ease-in-out infinite; }
 .logo-slice { z-index: 2; overflow: hidden; pointer-events: none; }
@@ -133,6 +147,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes fade-up { from { opacity: 0; transform: translateY(22px); } }
 @keyframes beam-drift { to { transform: translateX(-12%) skewX(-18deg); opacity: .45; } }
 @keyframes marquee { to { transform: translateX(-50%); } }
+@keyframes hero-bg-drift { 0%, 100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: .22; } 50% { transform: translate(-50%, -50%) scale(1.07) rotate(3deg); opacity: .3; } }
+@keyframes halo-breathe { 0%, 100% { opacity: .55; transform: scale(.96); } 50% { opacity: .9; transform: scale(1.04); } }
 @keyframes ambient-logo-float { 0%, 100% { transform: translate(-45%, -47%) scale(.92); } 50% { transform: translate(-53%, -53%) scale(1.04); } }
 @keyframes ambient-logo-turn { 0% { rotate: -7deg; filter: brightness(.85) saturate(.9); } 50% { rotate: 7deg; filter: brightness(1.3) saturate(1.2); } 100% { rotate: -7deg; filter: brightness(.85) saturate(.9); } }
 
