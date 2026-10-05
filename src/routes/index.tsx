@@ -122,7 +122,14 @@ function FluidCursor() {
       const dy = targetY - previousY;
       if (Math.hypot(dx, dy) > 1) cursorAngle = Math.atan2(dy, dx);
       cursorSpeed = Math.min(Math.hypot(dx, dy), 40);
-      if (Math.hypot(dx, dy) > 2) points.push({ x: targetX, y: targetY, time: performance.now(), speed: cursorSpeed });
+      if (Math.hypot(dx, dy) > 2) {
+        const time = performance.now();
+        points.push({ x: targetX, y: targetY, time, speed: cursorSpeed });
+        if (Math.hypot(dx, dy) > 18) {
+          ripples.push({ x: targetX, y: targetY, time });
+          if (ripples.length > 10) ripples.shift();
+        }
+      }
       previousX = targetX;
       previousY = targetY;
       if (points.length > 36) points.splice(0, points.length - 36);
@@ -195,12 +202,24 @@ function FluidCursor() {
           ripples.splice(index, 1);
           continue;
         }
+        const rippleX = 9 + age * 60;
+        const rippleY = 5 + age * 35;
         context.beginPath();
-        context.ellipse(ripples[index].x, ripples[index].y, 8 + age * 44, 5 + age * 27, 0, 0, Math.PI * 2);
+        context.ellipse(ripples[index].x, ripples[index].y, rippleX, rippleY, cursorAngle, 0, Math.PI * 2);
+        context.strokeStyle = liquidColor;
+        context.globalAlpha = (1 - age) * 0.72;
+        context.shadowColor = liquidColor;
+        context.shadowBlur = 16;
+        context.lineWidth = 3;
+        context.stroke();
+        context.beginPath();
+        context.ellipse(ripples[index].x, ripples[index].y, rippleX * 0.66, rippleY * 0.66, cursorAngle, 0, Math.PI * 2);
         context.strokeStyle = highlightColor;
         context.globalAlpha = (1 - age) * 0.62;
-        context.lineWidth = 2;
+        context.shadowBlur = 4;
+        context.lineWidth = 1.5;
         context.stroke();
+        context.shadowBlur = 0;
       }
 
       if (cursorActive) {
