@@ -8,3 +8,8 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Project architecture
+
+- Keep the portfolio as a single-page experience with anchored sections; the narrative and transitions depend on continuous scrolling.
+- Store visual styling in semantic tokens and global motion utilities; this keeps the high-contrast art direction consistent across sections.
