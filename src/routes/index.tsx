@@ -289,7 +289,18 @@ function Portfolio() {
   return (
     <main id="top" className="relative isolate overflow-clip bg-background text-foreground">
       <div className="ambient-brand" aria-hidden="true">
-        <div className="ambient-logo-motion"><img src={logoAsset.url} alt="" width={1254} height={1254} className="ambient-logo" /></div>
+        <svg width="0" height="0" className="absolute">
+          <filter id="glass-wave">
+            <feTurbulence type="fractalNoise" baseFrequency="0.008 0.018" numOctaves="2" seed="3">
+              <animate attributeName="baseFrequency" dur="14s" values="0.008 0.018;0.012 0.026;0.008 0.018" repeatCount="indefinite" />
+            </feTurbulence>
+            <feDisplacementMap in="SourceGraphic" scale="28" />
+          </filter>
+        </svg>
+        <div className="ambient-logo-motion">
+          <img src={logoAsset.url} alt="" width={1254} height={1254} className="ambient-logo" />
+          <div className="ambient-glass" />
+        </div>
       </div>
       <div className="portfolio-content">
       <header className="fixed inset-x-0 top-0 z-50 px-4 pt-4 md:px-8 md:pt-6">

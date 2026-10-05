@@ -70,8 +70,10 @@ button, a { -webkit-tap-highlight-color: transparent; }
 
 .portfolio-content { position: relative; z-index: 1; }
 .ambient-brand { position: fixed; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
-.ambient-logo-motion { position: absolute; top: 50%; left: 50%; width: min(78vw, 940px); aspect-ratio: 1; opacity: .1; mix-blend-mode: screen; animation: ambient-logo-float 18s ease-in-out infinite; }
-.ambient-logo { display: block; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 0 46px color-mix(in oklab, var(--primary) 34%, transparent)); animation: ambient-logo-turn 36s linear infinite; }
+.ambient-logo-motion { position: absolute; top: 50%; left: 50%; width: min(78vw, 940px); aspect-ratio: 1; opacity: .32; mix-blend-mode: screen; animation: ambient-logo-float 18s ease-in-out infinite; }
+.ambient-logo { display: block; width: 100%; height: 100%; object-fit: contain; filter: url(#glass-wave) grayscale(1) sepia(1) hue-rotate(170deg) saturate(6) brightness(1.1) drop-shadow(0 0 40px color-mix(in oklab, var(--primary) 60%, transparent)); }
+.ambient-glass { position: absolute; inset: 0; border-radius: 50%; pointer-events: none; background: linear-gradient(115deg, transparent 30%, color-mix(in oklab, var(--primary) 35%, transparent) 45%, transparent 60%); background-size: 250% 100%; mix-blend-mode: screen; -webkit-mask: radial-gradient(circle, black 45%, transparent 70%); mask: radial-gradient(circle, black 45%, transparent 70%); animation: glass-sheen 7s ease-in-out infinite; }
+@keyframes glass-sheen { 0%, 100% { background-position: 120% 0; } 50% { background-position: -20% 0; } }
 .fluid-cursor { position: fixed; z-index: 80; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 
 .hero-stage {
