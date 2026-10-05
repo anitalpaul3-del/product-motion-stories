@@ -96,6 +96,7 @@ function FluidCursor() {
     let previousX = targetX;
     let previousY = targetY;
     let cursorSpeed = 0;
+    let cursorAngle = 0;
     let cursorActive = false;
     let frame = 0;
     const points: TrailPoint[] = [];
@@ -119,6 +120,7 @@ function FluidCursor() {
       cursorActive = true;
       const dx = targetX - previousX;
       const dy = targetY - previousY;
+      if (Math.hypot(dx, dy) > 1) cursorAngle = Math.atan2(dy, dx);
       cursorSpeed = Math.min(Math.hypot(dx, dy), 40);
       if (Math.hypot(dx, dy) > 2) points.push({ x: targetX, y: targetY, time: performance.now(), speed: cursorSpeed });
       previousX = targetX;
@@ -129,6 +131,8 @@ function FluidCursor() {
     const ripple = (event: PointerEvent) => {
       if (event.pointerType !== "touch") ripples.push({ x: event.clientX, y: event.clientY, time: performance.now() });
     };
+
+    const leave = () => { cursorActive = false; };
 
     const drawTrail = (trail: TrailPoint[]) => {
       if (trail.length < 2) return;
@@ -202,7 +206,7 @@ function FluidCursor() {
       if (cursorActive) {
         context.save();
         context.translate(cursorX, cursorY);
-        context.rotate(Math.atan2(targetY - previousY, targetX - previousX));
+        context.rotate(cursorAngle);
         const stretch = 1 + Math.min(cursorSpeed * 0.018, 0.48);
         context.scale(stretch, 1 / Math.sqrt(stretch));
         const blob = context.createRadialGradient(-3, -4, 0, 0, 0, 22);
@@ -226,13 +230,14 @@ function FluidCursor() {
     frame = window.requestAnimationFrame(render);
     window.addEventListener("pointermove", move, { passive: true });
     window.addEventListener("pointerdown", ripple, { passive: true });
-    window.addEventListener("pointerleave", () => { cursorActive = false; });
+    window.addEventListener("pointerleave", leave);
     window.addEventListener("resize", resize, { passive: true });
 
     return () => {
       window.cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", move);
       window.removeEventListener("pointerdown", ripple);
+      window.removeEventListener("pointerleave", leave);
       window.removeEventListener("resize", resize);
     };
   }, []);
