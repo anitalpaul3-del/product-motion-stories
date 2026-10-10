@@ -187,7 +187,7 @@ function FluidCursor() {
 
       context.globalCompositeOperation = "lighter";
       for (const point of livePoints) {
-        const age = (now - point.time) / 780;
+        const age = Math.max(0, (now - point.time) / 780);
         const radius = 4 + Math.min(point.speed * 0.22, 8) * (1 - age);
         const glow = context.createRadialGradient(point.x, point.y, 0, point.x, point.y, radius * 3.2);
         glow.addColorStop(0, liquidColor);
@@ -202,7 +202,7 @@ function FluidCursor() {
       for (let index = ripples.length - 1; index >= 0; index -= 1) {
         const currentRipple = ripples[index];
         if (!currentRipple) continue;
-        const age = (now - currentRipple.time) / 720;
+        const age = Math.max(0, (now - currentRipple.time) / 720);
         if (age >= 1) {
           ripples.splice(index, 1);
           continue;
