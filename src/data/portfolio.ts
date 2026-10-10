@@ -1,0 +1,76 @@
+// Central portfolio data — edit this file to add, replace or remove work.
+// Swap `cover` / `thumbnail` with any imported image, and set `video` to an mp4 URL.
+import orbit from "@/assets/project-orbit.jpg";
+import pulse from "@/assets/project-pulse.jpg";
+import flux from "@/assets/project-flux.jpg";
+import form from "@/assets/project-form.jpg";
+
+export type Project = {
+  slug: string;
+  title: string;
+  categorySlug: string;
+  thumbnail: string;
+  video?: string;
+  tags: string[];
+  description: string;
+  overview: string;
+  approach: string;
+  techniques: string[];
+  software: string[];
+  concept?: boolean;
+  year: string;
+};
+
+export type Category = {
+  slug: string;
+  title: string;
+  description: string;
+  cover: string;
+  shape: "circle" | "square" | "triangle" | "ring";
+};
+
+const images = [orbit, pulse, flux, form];
+
+export const categories: Category[] = [
+  { slug: "brand-logo", title: "Brand & Logo", description: "Logo reveals and identity systems brought to life.", cover: orbit, shape: "circle" },
+  { slug: "product-ecommerce", title: "Product & E-commerce", description: "Scroll-stopping product spots built to convert.", cover: pulse, shape: "square" },
+  { slug: "fintech-tech", title: "Fintech & Tech", description: "Clear, confident motion for complex technology.", cover: flux, shape: "triangle" },
+  { slug: "social-advertising", title: "Social & Advertising", description: "Fast, punchy ads designed for every feed.", cover: form, shape: "ring" },
+  { slug: "ui-ux-app", title: "UI/UX & App Motion", description: "Interface animation and app walkthroughs.", cover: pulse, shape: "square" },
+  { slug: "explainer-corporate", title: "Explainer & Corporate", description: "Stories that make big ideas simple.", cover: flux, shape: "circle" },
+  { slug: "3d-product", title: "3D & Product Animation", description: "Photoreal CGI and stylised 3D product films.", cover: orbit, shape: "triangle" },
+];
+
+const seed: Record<string, { titles: string[]; tags: string[]; software: string[] }> = {
+  "brand-logo": { titles: ["Logo Reveal", "Brand Identity Animation", "Technology Brand Logo", "Luxury Brand Animation", "Animated Brand Guidelines"], tags: ["Logo animation", "Branding", "Typography"], software: ["After Effects", "Illustrator"] },
+  "product-ecommerce": { titles: ["Sneaker Launch Spot", "Skincare Product Film", "Headphones Hero Ad", "Flash Sale Promo", "Unboxing Motion Kit"], tags: ["Product", "E-commerce", "Compositing"], software: ["After Effects", "Cinema 4D", "Photoshop"] },
+  "fintech-tech": { titles: ["Crypto Wallet Launch", "Banking App Explainer", "Data Dashboard Motion", "AI Platform Teaser", "Payments Network Film"], tags: ["Fintech", "Data viz", "UI motion"], software: ["After Effects", "Figma", "Cinema 4D"] },
+  "social-advertising": { titles: ["Instagram Reels Pack", "TikTok Brand Ad", "Event Countdown Series", "Kinetic Type Promo", "Story Ads Campaign"], tags: ["Social", "Advertising", "Kinetic type"], software: ["After Effects", "Premiere Pro"] },
+  "ui-ux-app": { titles: ["Fitness App Walkthrough", "Onboarding Micro-interactions", "Smart Home UI Demo", "Music App Transitions", "Dashboard Prototype Motion"], tags: ["UI/UX", "Micro-interactions", "Prototype"], software: ["Figma", "After Effects", "Rive"] },
+  "explainer-corporate": { titles: ["Company Vision Film", "SaaS Product Explainer", "Annual Report Motion", "Healthcare Process Story", "Training Module Series"], tags: ["Explainer", "Storytelling", "Illustration"], software: ["After Effects", "Illustrator"] },
+  "3d-product": { titles: ["Smartwatch CGI Spot", "Perfume Bottle Film", "Earbuds Exploded View", "Glass Abstract Loop", "Gaming Controller Reveal"], tags: ["3D", "CGI", "Lighting"], software: ["Cinema 4D", "Redshift", "Blender"] },
+};
+
+const slugify = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+export const projects: Project[] = categories.flatMap((cat, ci) =>
+  seed[cat.slug].titles.map((title, pi) => ({
+    slug: slugify(title),
+    title,
+    categorySlug: cat.slug,
+    thumbnail: images[(ci + pi) % images.length],
+    video: undefined, // e.g. "https://your-cdn.com/logo-reveal.mp4"
+    tags: seed[cat.slug].tags,
+    description: `${title} — a ${cat.title.toLowerCase()} piece focused on rhythm, clarity and impact.`,
+    overview: `${title} was created to show how motion can turn a static idea into a memorable moment. The goal: communicate the message in seconds and leave a lasting impression.`,
+    approach: "Starting with sketches and style frames, every move was timed to the music. Shapes, light and typography share one visual language so the piece feels unified from first frame to last.",
+    techniques: ["Shape layer animation", "Custom easing curves", "Light & glow passes", "Sound-synced timing"],
+    software: seed[cat.slug].software,
+    concept: pi % 2 === 1,
+    year: String(2026 - (pi % 3)),
+  })),
+);
+
+export const getCategory = (slug: string) => categories.find((c) => c.slug === slug);
+export const getProjects = (categorySlug: string) => projects.filter((p) => p.categorySlug === categorySlug);
+export const getProject = (categorySlug: string, slug: string) => projects.find((p) => p.categorySlug === categorySlug && p.slug === slug);
