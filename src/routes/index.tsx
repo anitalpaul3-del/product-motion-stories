@@ -379,24 +379,8 @@ function Portfolio() {
             </div>
             <span className="hidden font-mono text-xs text-muted-foreground md:block">2024—2026</span>
           </div>
-          <div className="grid gap-x-6 gap-y-16 md:grid-cols-12 md:gap-y-24">
-            {projects.map((project) => (
-              <article data-reveal="stagger" key={project.title} className={`project reveal-up group ${project.className}`}>
-                <a href="#contact" aria-label={`Ask about ${project.title}`}>
-                  <div className="project-image relative overflow-hidden bg-secondary">
-                    <img src={project.image} alt={project.alt} width={1408} height={1008} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.035]" />
-                    <span className="absolute right-4 top-4 grid size-12 translate-y-2 place-items-center rounded-full bg-primary text-primary-foreground opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100"><ArrowUpRight size={19} /></span>
-                  </div>
-                  <div className="mt-4 flex items-start justify-between gap-5 border-t border-border pt-4">
-                    <div className="flex gap-4">
-                      <span className="font-mono text-xs text-primary">{project.number}</span>
-                      <div><h3 className="text-2xl font-semibold md:text-3xl">{project.title}</h3><p className="mt-1 text-sm text-muted-foreground">{project.type}</p></div>
-                    </div>
-                    <span className="font-mono text-xs text-muted-foreground">{project.year}</span>
-                  </div>
-                </a>
-              </article>
-            ))}
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            {categories.map((category, index) => <CategoryCard key={category.slug} category={category} index={index} />)}
           </div>
         </div>
       </section>
