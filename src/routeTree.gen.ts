@@ -10,33 +10,53 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as WorkCategoryIndexRouteImport } from './routes/work.$category.index'
+import { Route as WorkCategoryProjectRouteImport } from './routes/work.$category.$project'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const WorkCategoryIndexRoute = WorkCategoryIndexRouteImport.update({
+  id: '/work/$category/',
+  path: '/work/$category/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WorkCategoryProjectRoute = WorkCategoryProjectRouteImport.update({
+  id: '/work/$category/$project',
+  path: '/work/$category/$project',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/work/$category/$project': typeof WorkCategoryProjectRoute
+  '/work/$category/': typeof WorkCategoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/work/$category/$project': typeof WorkCategoryProjectRoute
+  '/work/$category': typeof WorkCategoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/work/$category/$project': typeof WorkCategoryProjectRoute
+  '/work/$category/': typeof WorkCategoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths: '/' | '/work/$category/$project' | '/work/$category/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to: '/' | '/work/$category/$project' | '/work/$category'
+  id: '__root__' | '/' | '/work/$category/$project' | '/work/$category/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  WorkCategoryProjectRoute: typeof WorkCategoryProjectRoute
+  WorkCategoryIndexRoute: typeof WorkCategoryIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +68,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/work/$category/': {
+      id: '/work/$category/'
+      path: '/work/$category'
+      fullPath: '/work/$category/'
+      preLoaderRoute: typeof WorkCategoryIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/work/$category/$project': {
+      id: '/work/$category/$project'
+      path: '/work/$category/$project'
+      fullPath: '/work/$category/$project'
+      preLoaderRoute: typeof WorkCategoryProjectRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  WorkCategoryProjectRoute: WorkCategoryProjectRoute,
+  WorkCategoryIndexRoute: WorkCategoryIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
