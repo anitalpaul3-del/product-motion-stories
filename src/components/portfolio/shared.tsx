@@ -53,7 +53,7 @@ export function PageShell({ children }: { children: ReactNode }) {
 export function BackLink({ to, params, label }: { to: string; params?: Record<string, string>; label: string }) {
   return (
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    <Link to={to as any} params={params as any} hash={to === "/" ? "work" : undefined} className="btn-sweep group inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 font-mono text-xs uppercase">
+    <Link to={to as any} params={params as any} {...(to === "/" ? { hash: "work" } : {})} className="btn-sweep group inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 font-mono text-xs uppercase">
       <ArrowLeft size={14} className="transition-transform group-hover:-translate-x-1" /> {label}
     </Link>
   );

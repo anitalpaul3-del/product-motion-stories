@@ -29,7 +29,7 @@ export type Category = {
   shape: "circle" | "square" | "triangle" | "ring";
 };
 
-const images = [orbit, pulse, flux, form];
+const images: string[] = [orbit, pulse, flux, form];
 
 export const categories: Category[] = [
   { slug: "brand-logo", title: "Brand & Logo", description: "Logo reveals and identity systems brought to life.", cover: orbit, shape: "circle" },
@@ -54,18 +54,18 @@ const seed: Record<string, { titles: string[]; tags: string[]; software: string[
 const slugify = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
 export const projects: Project[] = categories.flatMap((cat, ci) =>
-  seed[cat.slug].titles.map((title, pi) => ({
+  (seed[cat.slug]?.titles ?? []).map((title, pi) => ({
     slug: slugify(title),
     title,
     categorySlug: cat.slug,
-    thumbnail: images[(ci + pi) % images.length],
-    video: undefined, // e.g. "https://your-cdn.com/logo-reveal.mp4"
-    tags: seed[cat.slug].tags,
+    thumbnail: images[(ci + pi) % images.length] ?? orbit,
+    // video: "https://your-cdn.com/logo-reveal.mp4",
+    tags: seed[cat.slug]?.tags ?? [],
     description: `${title} — a ${cat.title.toLowerCase()} piece focused on rhythm, clarity and impact.`,
     overview: `${title} was created to show how motion can turn a static idea into a memorable moment. The goal: communicate the message in seconds and leave a lasting impression.`,
     approach: "Starting with sketches and style frames, every move was timed to the music. Shapes, light and typography share one visual language so the piece feels unified from first frame to last.",
     techniques: ["Shape layer animation", "Custom easing curves", "Light & glow passes", "Sound-synced timing"],
-    software: seed[cat.slug].software,
+    software: seed[cat.slug]?.software ?? [],
     concept: pi % 2 === 1,
     year: String(2026 - (pi % 3)),
   })),
