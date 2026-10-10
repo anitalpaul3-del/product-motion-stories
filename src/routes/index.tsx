@@ -7,6 +7,7 @@ import projectPulse from "@/assets/project-pulse.jpg";
 import projectFlux from "@/assets/project-flux.jpg";
 import projectForm from "@/assets/project-form.jpg";
 import logoAsset from "@/assets/ultimate-visual-logo.png.asset.json";
+import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -142,15 +143,17 @@ function FluidCursor() {
     const leave = () => { cursorActive = false; };
 
     const drawTrail = (trail: TrailPoint[]) => {
-      if (trail.length < 2) return;
+      const first = trail[0];
+      const last = trail.at(-1);
+      if (trail.length < 2 || !first || !last) return;
       context.beginPath();
-      context.moveTo(trail[0].x, trail[0].y);
+      context.moveTo(first.x, first.y);
       for (let index = 1; index < trail.length - 1; index += 1) {
         const current = trail[index];
         const next = trail[index + 1];
+        if (!current || !next) continue;
         context.quadraticCurveTo(current.x, current.y, (current.x + next.x) / 2, (current.y + next.y) / 2);
       }
-      const last = trail[trail.length - 1];
       context.lineTo(last.x, last.y);
       context.lineCap = "round";
       context.lineJoin = "round";
@@ -184,7 +187,7 @@ function FluidCursor() {
 
       context.globalCompositeOperation = "lighter";
       for (const point of livePoints) {
-        const age = (now - point.time) / 780;
+        const age = Math.max(0, (now - point.time) / 780);
         const radius = 4 + Math.min(point.speed * 0.22, 8) * (1 - age);
         const glow = context.createRadialGradient(point.x, point.y, 0, point.x, point.y, radius * 3.2);
         glow.addColorStop(0, liquidColor);
@@ -197,7 +200,9 @@ function FluidCursor() {
       }
 
       for (let index = ripples.length - 1; index >= 0; index -= 1) {
-        const age = (now - ripples[index].time) / 720;
+        const currentRipple = ripples[index];
+        if (!currentRipple) continue;
+        const age = Math.max(0, (now - currentRipple.time) / 720);
         if (age >= 1) {
           ripples.splice(index, 1);
           continue;
@@ -205,7 +210,7 @@ function FluidCursor() {
         const rippleX = 9 + age * 60;
         const rippleY = 5 + age * 35;
         context.beginPath();
-        context.ellipse(ripples[index].x, ripples[index].y, rippleX, rippleY, cursorAngle, 0, Math.PI * 2);
+        context.ellipse(currentRipple.x, currentRipple.y, rippleX, rippleY, cursorAngle, 0, Math.PI * 2);
         context.strokeStyle = liquidColor;
         context.globalAlpha = (1 - age) * 0.72;
         context.shadowColor = liquidColor;
@@ -213,7 +218,7 @@ function FluidCursor() {
         context.lineWidth = 3;
         context.stroke();
         context.beginPath();
-        context.ellipse(ripples[index].x, ripples[index].y, rippleX * 0.66, rippleY * 0.66, cursorAngle, 0, Math.PI * 2);
+        context.ellipse(currentRipple.x, currentRipple.y, rippleX * 0.66, rippleY * 0.66, cursorAngle, 0, Math.PI * 2);
         context.strokeStyle = highlightColor;
         context.globalAlpha = (1 - age) * 0.62;
         context.shadowBlur = 4;
@@ -307,6 +312,7 @@ function Portfolio() {
         <nav className="mx-auto flex max-w-7xl items-center justify-between rounded-full border border-border bg-nav/90 px-3 py-2 shadow-nav backdrop-blur-xl md:px-4">
           <Wordmark />
           <div className="hidden items-center gap-8 text-xs font-semibold uppercase md:flex">
+            <a className="nav-link" href="#top">Home</a>
             <a className="nav-link" href="#work">Work</a>
             <a className="nav-link" href="#about">About</a>
             <a className="nav-link" href="#contact">Contact</a>
@@ -314,13 +320,13 @@ function Portfolio() {
           <a href="#contact" className="cta-glow hidden rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase text-primary-foreground md:block">
             Start a project
           </a>
-          <button className="grid size-10 place-items-center rounded-full border border-border md:hidden" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
+          <Button variant="ghost" size="icon" className="grid size-10 place-items-center rounded-full border border-border md:hidden" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
-          </button>
+          </Button>
         </nav>
         {menuOpen && (
           <div className="mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-2xl border border-border bg-nav p-3 text-lg font-semibold shadow-nav md:hidden">
-            {[["Work", "#work"], ["About", "#about"], ["Contact", "#contact"]].map(([label, href]) => (
+            {[["Home", "#top"], ["Work", "#work"], ["About", "#about"], ["Contact", "#contact"]].map(([label, href]) => (
               <a key={href} href={href} className="rounded-xl px-4 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>{label}</a>
             ))}
           </div>
@@ -333,7 +339,7 @@ function Portfolio() {
         <div className="hero-bg-logo" aria-hidden="true">
           <img src={logoAsset.url} alt="" width={1254} height={1254} />
         </div>
-        <div className="relative z-10 mx-auto flex min-h-[calc(100svh-9rem)] max-w-7xl flex-col justify-between">
+        <div className="hero-foreground relative z-10 mx-auto flex min-h-[calc(100svh-9rem)] max-w-7xl flex-col justify-between">
           <div className="flex items-center justify-between font-mono text-[10px] uppercase text-muted-foreground md:text-xs">
             <span className="hero-meta">Motion graphics designer</span><span className="hero-meta">Showreel / 2026</span>
           </div>

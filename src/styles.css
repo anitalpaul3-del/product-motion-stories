@@ -59,6 +59,7 @@
   --nav: oklch(0.12 0.004 100);
   --panel: oklch(0.135 0.006 100);
   --shadow-nav: 0 12px 40px oklch(0 0 0 / 0.45);
+  --hero-light: color-mix(in oklab, var(--primary) 14%, var(--background));
 }
 
 * { border-color: var(--color-border); }
@@ -79,8 +80,9 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .hero-stage {
   background-image:
     linear-gradient(to right, color-mix(in oklab, var(--border) 42%, transparent) 1px, transparent 1px),
-    linear-gradient(to bottom, color-mix(in oklab, var(--border) 42%, transparent) 1px, transparent 1px);
-  background-size: 72px 72px;
+    linear-gradient(to bottom, color-mix(in oklab, var(--border) 42%, transparent) 1px, transparent 1px),
+    linear-gradient(135deg, transparent, var(--hero-light), transparent);
+  background-size: 72px 72px, 72px 72px, 100% 100%;
 }
 .hero-stage::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
@@ -91,7 +93,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .nav-link:hover::after { transform: scaleX(1); transform-origin: left; }
 .hero-scan { position: absolute; z-index: 3; inset: 0 auto 0 -20%; width: 22%; pointer-events: none; background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--primary) 13%, transparent), transparent); transform: skewX(-12deg); animation: scan 5.5s cubic-bezier(.7,0,.25,1) infinite; }
 .hero-noise { position: absolute; inset: 0; z-index: 2; opacity: .18; pointer-events: none; background-image: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in oklab, var(--foreground) 8%, transparent) 4px); }
-.hero-lockup { transform: translateY(calc(var(--scroll-y, 0px) * .1)); }
+.hero-foreground { mix-blend-mode: screen; }
+.hero-lockup { transform: translateY(calc(var(--scroll-y, 0px) * .1)); mix-blend-mode: screen; }
 .hero-bg-logo {
   position: absolute; z-index: 1; top: 50%; left: 50%; width: min(118vw, 1150px); aspect-ratio: 1;
   transform: translate(-50%, -50%); pointer-events: none; mix-blend-mode: screen;
@@ -155,7 +158,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @keyframes ambient-logo-turn { 0% { rotate: -7deg; filter: brightness(.85) saturate(.9); } 50% { rotate: 7deg; filter: brightness(1.3) saturate(1.2); } 100% { rotate: -7deg; filter: brightness(.85) saturate(.9); } }
 
 @media (max-width: 767px) {
-  .hero-stage { background-size: 44px 44px; }
+  .hero-stage { background-size: 44px 44px, 44px 44px, 100% 100%; }
   .hero-logo-slices { width: min(112vw, 550px); margin-left: -6vw; }
   .hero-crosshair { display: none; }
   .contact-beam { width: 100%; right: -55%; }
