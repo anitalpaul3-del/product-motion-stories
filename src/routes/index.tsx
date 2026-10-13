@@ -2,12 +2,10 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
-import projectOrbit from "@/assets/project-orbit.jpg";
-import projectPulse from "@/assets/project-pulse.jpg";
-import projectFlux from "@/assets/project-flux.jpg";
-import projectForm from "@/assets/project-form.jpg";
 import logoAsset from "@/assets/ultimate-visual-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
+import { CategoryCard } from "@/components/portfolio/shared";
+import { categories } from "@/data/portfolio";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,45 +26,6 @@ export const Route = createFileRoute("/")({
   }),
   component: Portfolio,
 });
-
-const projects = [
-  {
-    number: "01",
-    title: "Orbit",
-    type: "Brand film / 3D",
-    year: "2026",
-    image: projectOrbit,
-    alt: "Transparent and acid-green glass ribbons intertwined on black",
-    className: "md:col-span-7",
-  },
-  {
-    number: "02",
-    title: "Pulse",
-    type: "Title sequence",
-    year: "2025",
-    image: projectPulse,
-    alt: "Glossy red forms suspended in a cobalt architectural space",
-    className: "md:col-span-5 md:mt-28",
-  },
-  {
-    number: "03",
-    title: "Liquid Signal",
-    type: "Art direction / CGI",
-    year: "2025",
-    image: projectFlux,
-    alt: "Silver liquid fabric wrapped around a yellow luminous core",
-    className: "md:col-span-5",
-  },
-  {
-    number: "04",
-    title: "New Dimensions",
-    type: "Campaign / Motion",
-    year: "2024",
-    image: projectForm,
-    alt: "Colorful glass geometry in a surreal studio landscape",
-    className: "md:col-span-7 md:mt-28",
-  },
-];
 
 function Wordmark() {
   return (
