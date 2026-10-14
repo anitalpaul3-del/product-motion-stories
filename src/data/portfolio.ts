@@ -4,6 +4,15 @@ import orbit from "@/assets/project-orbit.jpg";
 import pulse from "@/assets/project-pulse.jpg";
 import flux from "@/assets/project-flux.jpg";
 import form from "@/assets/project-form.jpg";
+import logobrandAsset from "@/assets/logobrand.jpg.asset.json";
+import brandVideo1Asset from "@/assets/brand-logo-video-1.mp4.asset.json";
+import brandVideo2Asset from "@/assets/brand-logo-video-2.mp4.asset.json";
+
+const logobrand = logobrandAsset.url;
+const brandVideos: Record<string, string> = {
+  "logo-reveal": brandVideo1Asset.url,
+  "brand-identity-animation": brandVideo2Asset.url,
+};
 
 export type Project = {
   slug: string;

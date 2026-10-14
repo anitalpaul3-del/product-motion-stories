@@ -75,7 +75,6 @@ export function CategoryCard({ category, index }: { category: Category; index: n
         <span className="cat-orb cat-orb-a" aria-hidden="true" />
         <span className="cat-orb cat-orb-b" aria-hidden="true" />
         <span className="cat-bar" aria-hidden="true" />
-        <span className="cat-num font-mono" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
       </div>
       <div className="relative flex items-start justify-between gap-4 p-5">
         <div className="cat-info">
