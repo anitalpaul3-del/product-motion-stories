@@ -68,7 +68,7 @@ export const projects: Project[] = categories.flatMap((cat, ci) =>
     title,
     categorySlug: cat.slug,
     thumbnail: cat.slug === "brand-logo" ? logobrand : (images[(ci + pi) % images.length] ?? orbit),
-    video: brandVideos[slugify(title)],
+    ...(brandVideos[slugify(title)] ? { video: brandVideos[slugify(title)] } : {}),
     tags: seed[cat.slug]?.tags ?? [],
     description: `${title} — a ${cat.title.toLowerCase()} piece focused on rhythm, clarity and impact.`,
     overview: `${title} was created to show how motion can turn a static idea into a memorable moment. The goal: communicate the message in seconds and leave a lasting impression.`,
