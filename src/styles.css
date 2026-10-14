@@ -262,3 +262,5 @@ button, a { -webkit-tap-highlight-color: transparent; }
   .geo, .page-enter > .relative, .circle-reveal, .cat-card::before { animation: none !important; }
   .cat-card-media img, .proj-card-media img { transition: none; }
 }
+.cat-v-hex .cat-outline, .cat-v-tri .cat-outline, .cat-v-diamond .cat-outline, .cat-v-slant .cat-outline { z-index: 1; filter: none !important; }
+@media (prefers-reduced-motion: reduce) { .cat-stage * { transition: none !important; animation: none !important; } }
