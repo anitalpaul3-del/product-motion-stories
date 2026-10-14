@@ -59,19 +59,29 @@ export function BackLink({ to, params, label }: { to: string; params?: Record<st
   );
 }
 
+const MASKS = ["circle", "hex", "tri", "rounded", "diamond", "arch", "slant"] as const;
+
 export function CategoryCard({ category, index }: { category: Category; index: number }) {
   const count = getProjects(category.slug).length;
+  const mask = MASKS[index % MASKS.length];
   return (
-    <Link to="/work/$category" params={{ category: category.slug }} data-reveal className="cat-card reveal-up group" style={{ transitionDelay: `${(index % 3) * 90}ms` }}>
-      <div className="cat-card-media">
-        <img src={category.cover} alt="" loading="lazy" width={1408} height={1008} />
-        <span className={`cat-shape cat-shape-${category.shape}`} aria-hidden="true" />
+    <Link to="/work/$category" params={{ category: category.slug }} data-reveal className={`cat-card reveal-up group cat-v-${mask}`} style={{ transitionDelay: `${(index % 3) * 90}ms` }}>
+      <div className="cat-stage">
+        <span className="cat-back" aria-hidden="true" />
+        <div className="cat-mask">
+          <img src={category.cover} alt={`${category.title} cover`} loading="lazy" width={1408} height={1008} />
+        </div>
+        <span className="cat-outline" aria-hidden="true" />
+        <span className="cat-orb cat-orb-a" aria-hidden="true" />
+        <span className="cat-orb cat-orb-b" aria-hidden="true" />
+        <span className="cat-bar" aria-hidden="true" />
+        <span className="cat-num font-mono" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
       </div>
       <div className="relative flex items-start justify-between gap-4 p-5">
-        <div>
-          <p className="font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")} · {count} projects</p>
+        <div className="cat-info">
+          <p className="font-mono text-xs text-primary">{count} projects</p>
           <h3 className="mt-2 text-2xl font-semibold">{category.title}</h3>
-          <p className="mt-2 text-sm text-muted-foreground">{category.description}</p>
+          <p className="cat-desc mt-2 text-sm text-muted-foreground">{category.description}</p>
         </div>
         <span className="grid size-11 shrink-0 place-items-center rounded-full border border-border transition-all duration-300 group-hover:rotate-45 group-hover:bg-primary group-hover:text-primary-foreground"><ArrowUpRight size={18} /></span>
       </div>
