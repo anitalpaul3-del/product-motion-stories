@@ -41,7 +41,7 @@ export type Category = {
 const images: string[] = [orbit, pulse, flux, form];
 
 export const categories: Category[] = [
-  { slug: "brand-logo", title: "Brand & Logo", description: "Logo reveals and identity systems brought to life.", cover: orbit, shape: "circle" },
+  { slug: "brand-logo", title: "Brand & Logo", description: "Logo reveals and identity systems brought to life.", cover: logobrand, shape: "circle" },
   { slug: "product-ecommerce", title: "Product & E-commerce", description: "Scroll-stopping product spots built to convert.", cover: pulse, shape: "square" },
   { slug: "fintech-tech", title: "Fintech & Tech", description: "Clear, confident motion for complex technology.", cover: flux, shape: "triangle" },
   { slug: "social-advertising", title: "Social & Advertising", description: "Fast, punchy ads designed for every feed.", cover: form, shape: "ring" },
@@ -67,8 +67,8 @@ export const projects: Project[] = categories.flatMap((cat, ci) =>
     slug: slugify(title),
     title,
     categorySlug: cat.slug,
-    thumbnail: images[(ci + pi) % images.length] ?? orbit,
-    // video: "https://your-cdn.com/logo-reveal.mp4",
+    thumbnail: cat.slug === "brand-logo" ? logobrand : (images[(ci + pi) % images.length] ?? orbit),
+    video: brandVideos[slugify(title)],
     tags: seed[cat.slug]?.tags ?? [],
     description: `${title} — a ${cat.title.toLowerCase()} piece focused on rhythm, clarity and impact.`,
     overview: `${title} was created to show how motion can turn a static idea into a memorable moment. The goal: communicate the message in seconds and leave a lasting impression.`,
