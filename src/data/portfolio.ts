@@ -7,18 +7,24 @@ import form from "@/assets/project-form.jpg";
 import logobrandAsset from "@/assets/logobrand.jpg.asset.json";
 import brandVideo1Asset from "@/assets/brand-logo-video-1.mp4.asset.json";
 import brandVideo2Asset from "@/assets/brand-logo-video-2.mp4.asset.json";
+import logoRevealFrame from "@/assets/logo-reveal-frame.jpg.asset.json";
+import brandIdentityFrame from "@/assets/brand-identity-frame.jpg.asset.json";
 
 const logobrand = logobrandAsset.url;
 const brandVideos: Record<string, string> = {
   "logo-reveal": brandVideo1Asset.url,
   "brand-identity-animation": brandVideo2Asset.url,
 };
+const videoFrames: Record<string, string> = {
+  "logo-reveal": logoRevealFrame.url,
+  "brand-identity-animation": brandIdentityFrame.url,
+};
 
 export type Project = {
   slug: string;
   title: string;
   categorySlug: string;
-  thumbnail: string;
+  thumbnail?: string;
   video?: string;
   tags: string[];
   description: string;
@@ -37,8 +43,6 @@ export type Category = {
   cover: string;
   shape: "circle" | "square" | "triangle" | "ring";
 };
-
-const images: string[] = [orbit, pulse, flux, form];
 
 export const categories: Category[] = [
   { slug: "brand-logo", title: "Brand & Logo", description: "Logo reveals and identity systems brought to life.", cover: logobrand, shape: "circle" },
@@ -62,12 +66,12 @@ const seed: Record<string, { titles: string[]; tags: string[]; software: string[
 
 const slugify = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 
-export const projects: Project[] = categories.flatMap((cat, ci) =>
+export const projects: Project[] = categories.flatMap((cat) =>
   (seed[cat.slug]?.titles ?? []).map((title, pi) => ({
     slug: slugify(title),
     title,
     categorySlug: cat.slug,
-    thumbnail: cat.slug === "brand-logo" ? logobrand : (images[(ci + pi) % images.length] ?? orbit),
+    ...(videoFrames[slugify(title)] ? { thumbnail: videoFrames[slugify(title)] } : {}),
     ...(brandVideos[slugify(title)] ? { video: brandVideos[slugify(title)] } : {}),
     tags: seed[cat.slug]?.tags ?? [],
     description: `${title} — a ${cat.title.toLowerCase()} piece focused on rhythm, clarity and impact.`,

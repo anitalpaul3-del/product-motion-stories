@@ -3,7 +3,6 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import logoAsset from "@/assets/ultimate-visual-logo.png.asset.json";
 import type { Category, Project } from "@/data/portfolio";
-import { getProjects } from "@/data/portfolio";
 
 export function useReveal(dep?: unknown) {
   useEffect(() => {
@@ -62,7 +61,6 @@ export function BackLink({ to, params, label }: { to: string; params?: Record<st
 const MASKS = ["circle", "hex", "tri", "rounded", "diamond", "arch", "slant"] as const;
 
 export function CategoryCard({ category, index }: { category: Category; index: number }) {
-  const count = getProjects(category.slug).length;
   const mask = MASKS[index % MASKS.length];
   return (
     <Link to="/work/$category" params={{ category: category.slug }} data-reveal className={`cat-card reveal-up group cat-v-${mask}`} style={{ transitionDelay: `${(index % 3) * 90}ms` }}>
@@ -78,8 +76,7 @@ export function CategoryCard({ category, index }: { category: Category; index: n
       </div>
       <div className="relative flex items-start justify-between gap-4 p-5">
         <div className="cat-info">
-          <p className="font-mono text-xs text-primary">{count} projects</p>
-          <h3 className="mt-2 text-2xl font-semibold">{category.title}</h3>
+          <h3 className="text-2xl font-semibold">{category.title}</h3>
           <p className="cat-desc mt-2 text-sm text-muted-foreground">{category.description}</p>
         </div>
         <span className="grid size-11 shrink-0 place-items-center rounded-full border border-border transition-all duration-300 group-hover:rotate-45 group-hover:bg-primary group-hover:text-primary-foreground"><ArrowUpRight size={18} /></span>
@@ -90,17 +87,17 @@ export function CategoryCard({ category, index }: { category: Category; index: n
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
   return (
-    <Link to="/work/$category/$project" params={{ category: project.categorySlug, project: project.slug }} data-reveal className="proj-card reveal-up group" style={{ transitionDelay: `${(index % 3) * 90}ms` }}>
+    <article data-reveal className="proj-card reveal-up group" style={{ transitionDelay: `${(index % 3) * 90}ms` }}>
       <div className="proj-card-media">
-        <img src={project.thumbnail} alt={`${project.title} thumbnail`} loading="lazy" width={1408} height={1008} />
-        <span className="proj-play" aria-hidden="true">▶</span>
-        {project.concept && <span className="absolute left-3 top-3 rounded-full bg-background/80 px-3 py-1 font-mono text-[10px] uppercase">Concept</span>}
+        {project.video && (
+          <video className="h-full w-full object-contain" src={project.video} poster={project.thumbnail} controls playsInline preload="none" aria-label={`${project.title} video`} />
+        )}
       </div>
       <div className="pt-4">
-        <h3 className="text-xl font-semibold">{project.title}</h3>
+        <h3 className="text-xl font-semibold"><Link to="/work/$category/$project" params={{ category: project.categorySlug, project: project.slug }} className="hover:text-primary">{project.title}</Link></h3>
         <p className="mt-1 text-sm text-muted-foreground">{project.description}</p>
         <div className="mt-3 flex flex-wrap gap-2">{project.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
       </div>
-    </Link>
+    </article>
   );
 }

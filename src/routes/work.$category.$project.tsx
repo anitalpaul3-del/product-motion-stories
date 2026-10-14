@@ -32,15 +32,10 @@ function ProjectPage() {
         </div>
         <h1 className="mt-4 text-5xl font-semibold leading-[0.95] md:text-8xl">{project.title}</h1>
 
-        <div className="circle-reveal mt-12 overflow-hidden rounded-2xl border border-border bg-secondary">
+        <div className="circle-reveal mt-12 aspect-video overflow-hidden rounded-lg border border-border bg-secondary">
           {project.video ? (
-            <video className="aspect-video w-full" src={project.video} poster={project.thumbnail} controls playsInline preload="metadata" />
-          ) : (
-            <div className="relative">
-              <video className="aspect-video w-full object-cover" poster={project.thumbnail} controls preload="none" aria-label={`${project.title} video (coming soon)`} />
-              <span className="pointer-events-none absolute bottom-16 left-4 rounded-full bg-background/80 px-3 py-1 font-mono text-[10px] uppercase">Video coming soon</span>
-            </div>
-          )}
+            <video className="h-full w-full object-contain" src={project.video} poster={project.thumbnail} controls playsInline preload="metadata" aria-label={`${project.title} video`} />
+          ) : null}
         </div>
 
         <div className="mt-16 grid gap-12 md:grid-cols-12">
