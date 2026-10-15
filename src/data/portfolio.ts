@@ -9,6 +9,8 @@ import brandVideo1Asset from "@/assets/brand-logo-video-1.mp4.asset.json";
 import brandVideo2Asset from "@/assets/brand-logo-video-2.mp4.asset.json";
 import logoRevealFrame from "@/assets/logo-reveal-frame.jpg.asset.json";
 import brandIdentityFrame from "@/assets/brand-identity-frame.jpg.asset.json";
+import logoRevealWebm from "@/assets/logo-reveal.webm.asset.json";
+import brandIdentityWebm from "@/assets/brand-identity.webm.asset.json";
 
 const logobrand = logobrandAsset.url;
 const brandVideos: Record<string, string> = {
@@ -19,6 +21,10 @@ const videoFrames: Record<string, string> = {
   "logo-reveal": logoRevealFrame.url,
   "brand-identity-animation": brandIdentityFrame.url,
 };
+const webmVideos: Record<string, string> = {
+  "logo-reveal": logoRevealWebm.url,
+  "brand-identity-animation": brandIdentityWebm.url,
+};
 
 export type Project = {
   slug: string;
@@ -26,6 +32,7 @@ export type Project = {
   categorySlug: string;
   thumbnail?: string;
   video?: string;
+  videoWebm?: string;
   tags: string[];
   description: string;
   overview: string;
@@ -73,6 +80,7 @@ export const projects: Project[] = categories.flatMap((cat) =>
     categorySlug: cat.slug,
     ...(videoFrames[slugify(title)] ? { thumbnail: videoFrames[slugify(title)] } : {}),
     ...(brandVideos[slugify(title)] ? { video: brandVideos[slugify(title)] } : {}),
+    ...(webmVideos[slugify(title)] ? { videoWebm: webmVideos[slugify(title)] } : {}),
     tags: seed[cat.slug]?.tags ?? [],
     description: `${title} — a ${cat.title.toLowerCase()} piece focused on rhythm, clarity and impact.`,
     overview: `${title} was created to show how motion can turn a static idea into a memorable moment. The goal: communicate the message in seconds and leave a lasting impression.`,

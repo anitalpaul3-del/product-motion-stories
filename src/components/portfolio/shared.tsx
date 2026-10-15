@@ -90,7 +90,10 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
     <article data-reveal className="proj-card reveal-up group" style={{ transitionDelay: `${(index % 3) * 90}ms` }}>
       <div className="proj-card-media">
         {project.video && (
-          <video className="h-full w-full object-contain" src={project.video} poster={project.thumbnail} controls playsInline preload="none" aria-label={`${project.title} video`} />
+          <video className="h-full w-full object-contain" poster={project.thumbnail} controls playsInline preload="none" aria-label={`${project.title} video`}>
+            {project.videoWebm && <source src={project.videoWebm} type="video/webm" />}
+            <source src={project.video} type="video/mp4" />
+          </video>
         )}
       </div>
       <div className="pt-4">

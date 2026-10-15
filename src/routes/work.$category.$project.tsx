@@ -34,7 +34,10 @@ function ProjectPage() {
 
         <div className="circle-reveal mt-12 aspect-video overflow-hidden rounded-lg border border-border bg-secondary">
           {project.video ? (
-            <video className="h-full w-full object-contain" src={project.video} poster={project.thumbnail} controls playsInline preload="metadata" aria-label={`${project.title} video`} />
+            <video className="h-full w-full object-contain" poster={project.thumbnail} controls playsInline preload="metadata" aria-label={`${project.title} video`}>
+              {project.videoWebm && <source src={project.videoWebm} type="video/webm" />}
+              <source src={project.video} type="video/mp4" />
+            </video>
           ) : null}
         </div>
 
