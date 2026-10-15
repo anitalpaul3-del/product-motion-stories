@@ -23,6 +23,8 @@ function VideoLightbox({ project, onClose }: { project: Project; onClose: () => 
     }
   }
 
+  const retryAutoplayRef = useRef(true);
+
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
