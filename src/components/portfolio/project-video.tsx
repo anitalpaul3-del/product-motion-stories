@@ -72,7 +72,18 @@ function VideoLightbox({ project, onClose }: { project: Project; onClose: () => 
           disablePictureInPicture
           disableRemotePlayback
           onContextMenu={(event) => event.preventDefault()}
-          onPlay={() => setPlaying(true)}
+          onLoadedMetadata={() => {
+            const video = videoRef.current;
+            if (retryAutoplayRef.current && video) {
+              retryAutoplayRef.current = false;
+              if (video.paused) video.play().catch(() => setFailed(true));
+            }
+          }}
+          onPlaying={() => setFailed(false)}
+          onPlay={() => {
+            setPlaying(true);
+            setFailed(false);
+          }}
           onPause={() => setPlaying(false)}
           onEnded={() => setPlaying(false)}
           onClick={togglePlayback}
