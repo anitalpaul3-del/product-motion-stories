@@ -25,7 +25,7 @@ function CategoryPage() {
       <div className="mx-auto max-w-7xl">
         <BackLink to="/" label="All categories" />
         <p className="section-label mt-10">Category</p>
-        <h1 data-reveal className="reveal-mask mt-4 text-5xl font-semibold leading-[0.95] md:text-8xl">{category.title}</h1>
+        <h1 className="mt-4 text-5xl font-semibold leading-[0.95] md:text-8xl">{category.title}</h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">{category.description}</p>
         <div className="mt-16 grid gap-x-6 gap-y-14 sm:grid-cols-2 lg:grid-cols-3">
           {projects.map((p, i) => <ProjectCard key={p.slug} project={p} index={i} />)}
