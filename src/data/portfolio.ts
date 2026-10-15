@@ -62,7 +62,7 @@ export const categories: Category[] = [
 ];
 
 const seed: Record<string, { titles: string[]; tags: string[]; software: string[] }> = {
-  "brand-logo": { titles: ["Logo Reveal", "Brand Identity Animation", "Technology Brand Logo", "Luxury Brand Animation", "Animated Brand Guidelines"], tags: ["Logo animation", "Branding", "Typography"], software: ["After Effects", "Illustrator"] },
+  "brand-logo": { titles: ["Logo Reveal", "Brand Identity Animation", "Technology Brand Logo", "Luxury Brand Animation", "Animated Brand Guidelines"], tags: [], software: ["After Effects", "Illustrator"] },
   "product-ecommerce": { titles: ["Sneaker Launch Spot", "Skincare Product Film", "Headphones Hero Ad", "Flash Sale Promo", "Unboxing Motion Kit"], tags: ["Product", "E-commerce", "Compositing"], software: ["After Effects", "Cinema 4D", "Photoshop"] },
   "fintech-tech": { titles: ["Crypto Wallet Launch", "Banking App Explainer", "Data Dashboard Motion", "AI Platform Teaser", "Payments Network Film"], tags: ["Fintech", "Data viz", "UI motion"], software: ["After Effects", "Figma", "Cinema 4D"] },
   "social-advertising": { titles: ["Instagram Reels Pack", "TikTok Brand Ad", "Event Countdown Series", "Kinetic Type Promo", "Story Ads Campaign"], tags: ["Social", "Advertising", "Kinetic type"], software: ["After Effects", "Premiere Pro"] },
