@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { useEffect, type ReactNode } from "react";
 import logoAsset from "@/assets/ultimate-visual-logo.png.asset.json";
 import type { Category, Project } from "@/data/portfolio";
+import { ProjectVideo } from "@/components/portfolio/project-video";
 
 export function useReveal(dep?: unknown) {
   useEffect(() => {
@@ -89,17 +90,12 @@ export function ProjectCard({ project, index }: { project: Project; index: numbe
   return (
     <article data-reveal className="proj-card reveal-up group" style={{ transitionDelay: `${(index % 3) * 90}ms` }}>
       <div className="proj-card-media">
-        {project.video && (
-          <video className="h-full w-full object-contain" poster={project.thumbnail} controls playsInline preload="none" aria-label={`${project.title} video`}>
-            {project.videoWebm && <source src={project.videoWebm} type="video/webm" />}
-            <source src={project.video} type="video/mp4" />
-          </video>
-        )}
+        <ProjectVideo project={project} />
       </div>
       <div className="pt-4">
         <h3 className="text-xl font-semibold"><Link to="/work/$category/$project" params={{ category: project.categorySlug, project: project.slug }} className="hover:text-primary">{project.title}</Link></h3>
         <p className="mt-1 text-sm text-muted-foreground">{project.description}</p>
-        <div className="mt-3 flex flex-wrap gap-2">{project.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>
+        {project.tags.length > 0 && <div className="mt-3 flex flex-wrap gap-2">{project.tags.map((t) => <span key={t} className="tag">{t}</span>)}</div>}
       </div>
     </article>
   );

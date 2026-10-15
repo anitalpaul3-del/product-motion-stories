@@ -1,6 +1,7 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { getCategory, getProject, getProjects } from "@/data/portfolio";
 import { BackLink, PageShell, ProjectCard, useReveal } from "@/components/portfolio/shared";
+import { ProjectVideo } from "@/components/portfolio/project-video";
 
 export const Route = createFileRoute("/work/$category/$project")({
   loader: ({ params }) => {
@@ -33,12 +34,7 @@ function ProjectPage() {
         <h1 className="mt-4 text-5xl font-semibold leading-[0.95] md:text-8xl">{project.title}</h1>
 
         <div className="circle-reveal mt-12 aspect-video overflow-hidden rounded-lg border border-border bg-secondary">
-          {project.video ? (
-            <video className="h-full w-full object-contain" poster={project.thumbnail} controls playsInline preload="metadata" aria-label={`${project.title} video`}>
-              {project.videoWebm && <source src={project.videoWebm} type="video/webm" />}
-              <source src={project.video} type="video/mp4" />
-            </video>
-          ) : null}
+          <ProjectVideo project={project} />
         </div>
 
         <div className="mt-16 grid gap-12 md:grid-cols-12">
@@ -51,7 +47,7 @@ function ProjectPage() {
           <aside data-reveal className="reveal-up space-y-10 md:col-span-4 md:col-start-9">
             <div><p className="section-label">Techniques</p><ul className="mt-4 space-y-2">{project.techniques.map((t) => <li key={t} className="border-b border-border pb-2">{t}</li>)}</ul></div>
             <div><p className="section-label">Software</p><div className="mt-4 flex flex-wrap gap-2">{project.software.map((s) => <span key={s} className="tag">{s}</span>)}</div></div>
-            <div><p className="section-label">Tags</p><div className="mt-4 flex flex-wrap gap-2">{project.tags.map((s) => <span key={s} className="tag">{s}</span>)}</div></div>
+            {project.tags.length > 0 && <div><p className="section-label">Tags</p><div className="mt-4 flex flex-wrap gap-2">{project.tags.map((s) => <span key={s} className="tag">{s}</span>)}</div></div>}
           </aside>
         </div>
 
