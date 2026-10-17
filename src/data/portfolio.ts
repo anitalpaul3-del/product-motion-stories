@@ -13,6 +13,8 @@ import logoRevealWebm from "@/assets/logo-reveal.webm.asset.json";
 import brandIdentityWebm from "@/assets/brand-identity.webm.asset.json";
 import productEcommerceAsset from "@/assets/product-ecommerce.jpg.asset.json";
 
+import { productCopy, productTitles, productVideo, productFrame } from "@/data/product-ecommerce-media";
+
 const productEcommerce = productEcommerceAsset.url;
 
 const logobrand = logobrandAsset.url;
@@ -66,7 +68,7 @@ export const categories: Category[] = [
 
 const seed: Record<string, { titles: string[]; tags: string[]; software: string[] }> = {
   "brand-logo": { titles: ["Logo Reveal", "Brand Identity Animation", "Technology Brand Logo", "Luxury Brand Animation", "Animated Brand Guidelines"], tags: [], software: ["After Effects", "Illustrator"] },
-  "product-ecommerce": { titles: ["Sneaker Launch Spot", "Skincare Product Film", "Headphones Hero Ad", "Flash Sale Promo", "Unboxing Motion Kit"], tags: ["Product", "E-commerce", "Compositing"], software: ["After Effects", "Cinema 4D", "Photoshop"] },
+  "product-ecommerce": { titles: productTitles, tags: ["Product", "E-commerce", "Compositing"], software: ["After Effects", "Cinema 4D", "Photoshop"] },
   "fintech-tech": { titles: ["Crypto Wallet Launch", "Banking App Explainer", "Data Dashboard Motion", "AI Platform Teaser", "Payments Network Film"], tags: ["Fintech", "Data viz", "UI motion"], software: ["After Effects", "Figma", "Cinema 4D"] },
   "social-advertising": { titles: ["Instagram Reels Pack", "TikTok Brand Ad", "Event Countdown Series", "Kinetic Type Promo", "Story Ads Campaign"], tags: ["Social", "Advertising", "Kinetic type"], software: ["After Effects", "Premiere Pro"] },
   "ui-ux-app": { titles: ["Fitness App Walkthrough", "Onboarding Micro-interactions", "Smart Home UI Demo", "Music App Transitions", "Dashboard Prototype Motion"], tags: ["UI/UX", "Micro-interactions", "Prototype"], software: ["Figma", "After Effects", "Rive"] },
@@ -84,11 +86,14 @@ export const projects: Project[] = categories.flatMap((cat) =>
     ...(videoFrames[slugify(title)] ? { thumbnail: videoFrames[slugify(title)] } : {}),
     ...(brandVideos[slugify(title)] ? { video: brandVideos[slugify(title)] } : {}),
     ...(webmVideos[slugify(title)] ? { videoWebm: webmVideos[slugify(title)] } : {}),
+    ...(productFrame(slugify(title)) ? { thumbnail: productFrame(slugify(title)) } : {}),
+    ...(productVideo(slugify(title)) ? { video: productVideo(slugify(title)) } : {}),
     tags: seed[cat.slug]?.tags ?? [],
     description: `${title} — a ${cat.title.toLowerCase()} piece focused on rhythm, clarity and impact.`,
     overview: `${title} was created to show how motion can turn a static idea into a memorable moment. The goal: communicate the message in seconds and leave a lasting impression.`,
     approach: "Starting with sketches and style frames, every move was timed to the music. Shapes, light and typography share one visual language so the piece feels unified from first frame to last.",
     techniques: ["Shape layer animation", "Custom easing curves", "Light & glow passes", "Sound-synced timing"],
+    ...(productCopy[slugify(title)] ?? {}),
     software: seed[cat.slug]?.software ?? [],
     concept: pi % 2 === 1,
     year: String(2026 - (pi % 3)),
