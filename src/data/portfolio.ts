@@ -11,6 +11,9 @@ import logoRevealFrame from "@/assets/logo-reveal-frame.jpg.asset.json";
 import brandIdentityFrame from "@/assets/brand-identity-frame.jpg.asset.json";
 import logoRevealWebm from "@/assets/logo-reveal.webm.asset.json";
 import brandIdentityWebm from "@/assets/brand-identity.webm.asset.json";
+import productEcommerceAsset from "@/assets/product-ecommerce.jpg.asset.json";
+
+const productEcommerce = productEcommerceAsset.url;
 
 const logobrand = logobrandAsset.url;
 const brandVideos: Record<string, string> = {
