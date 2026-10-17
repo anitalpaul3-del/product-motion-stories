@@ -6,3 +6,7 @@
 # Click-to-play video presentation
 - [x] Remove the Brand & Logo project labels and native video controls.
 - [x] Verify click-to-play and click-to-pause on category and detail pages.
+
+# Product & E-commerce cover
+- [x] Use the uploaded cosmetics still-life as the Product & E-commerce card cover on the home page.
+- [x] Verify the card on desktop and phone sizes.
