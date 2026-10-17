@@ -2,8 +2,8 @@
 const mp4s = import.meta.glob("@/assets/pe-*.mp4.asset.json", { eager: true, import: "default" }) as Record<string, { url: string }>;
 const frames = import.meta.glob("@/assets/pe-*-frame.jpg.asset.json", { eager: true, import: "default" }) as Record<string, { url: string }>;
 
-const find = (map: Record<string, { url: string }>, suffix: string) =>
-  Object.entries(map).find(([k]) => k.endsWith(suffix))?.[1].url;
+const find = (map: Record<string, { url: string }>, suffix: string): string =>
+  Object.entries(map).find(([k]) => k.endsWith(suffix))?.[1].url ?? "";
 
 export type ProductCopy = { description: string; overview: string; approach: string; techniques: string[] };
 
