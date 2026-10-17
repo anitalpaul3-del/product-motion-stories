@@ -56,7 +56,7 @@ export type Category = {
 
 export const categories: Category[] = [
   { slug: "brand-logo", title: "Brand & Logo", description: "Logo reveals and identity systems brought to life.", cover: logobrand, shape: "circle" },
-  { slug: "product-ecommerce", title: "Product & E-commerce", description: "Scroll-stopping product spots built to convert.", cover: pulse, shape: "square" },
+  { slug: "product-ecommerce", title: "Product & E-commerce", description: "Scroll-stopping product spots built to convert.", cover: productEcommerce, shape: "square" },
   { slug: "fintech-tech", title: "Fintech & Tech", description: "Clear, confident motion for complex technology.", cover: flux, shape: "triangle" },
   { slug: "social-advertising", title: "Social & Advertising", description: "Fast, punchy ads designed for every feed.", cover: form, shape: "ring" },
   { slug: "ui-ux-app", title: "UI/UX & App Motion", description: "Interface animation and app walkthroughs.", cover: pulse, shape: "square" },
