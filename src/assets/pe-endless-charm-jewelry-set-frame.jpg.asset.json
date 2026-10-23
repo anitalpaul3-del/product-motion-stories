@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "dbfa8c41-8d10-4e5c-8d70-e46207612309",
-  "project_id": "014f0c65-3538-4bc1-813c-41bf322bc2fb",
-  "url": "/__l5e/assets-v1/dbfa8c41-8d10-4e5c-8d70-e46207612309/endless-charm-jewelry-set-frame.jpg",
-  "r2_key": "a/v1/014f0c65-3538-4bc1-813c-41bf322bc2fb/dbfa8c41-8d10-4e5c-8d70-e46207612309/endless-charm-jewelry-set-frame.jpg",
-  "original_filename": "endless-charm-jewelry-set-frame.jpg",
-  "size": 89880,
   "content_type": "image/jpeg",
-  "created_at": "2026-10-17T18:33:17Z"
+  "created_at": "2026-10-17T18:33:17Z",
+  "original_filename": "endless-charm-jewelry-set-frame.jpg",
+  "project_id": "c3c2bf6d-3691-460d-8e9f-7195bfdb2efa",
+  "r2_key": "a/v1/c3c2bf6d-3691-460d-8e9f-7195bfdb2efa/dbfa8c41-8d10-4e5c-8d70-e46207612309/endless-charm-jewelry-set-frame.jpg",
+  "size": 89880,
+  "url": "/__l5e/assets-v1/dbfa8c41-8d10-4e5c-8d70-e46207612309/endless-charm-jewelry-set-frame.jpg",
+  "version": 1
 }

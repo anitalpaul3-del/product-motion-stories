@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "57e3e0bd-6dcc-4ff9-8f13-d4ce2a5f78ec",
-  "project_id": "014f0c65-3538-4bc1-813c-41bf322bc2fb",
-  "url": "/__l5e/assets-v1/57e3e0bd-6dcc-4ff9-8f13-d4ce2a5f78ec/flash-sale-promo.mp4",
-  "r2_key": "a/v1/014f0c65-3538-4bc1-813c-41bf322bc2fb/57e3e0bd-6dcc-4ff9-8f13-d4ce2a5f78ec/flash-sale-promo.mp4",
-  "original_filename": "flash-sale-promo.mp4",
-  "size": 4477310,
   "content_type": "video/mp4",
-  "created_at": "2026-10-17T18:32:54Z"
+  "created_at": "2026-10-17T18:32:54Z",
+  "original_filename": "flash-sale-promo.mp4",
+  "project_id": "c3c2bf6d-3691-460d-8e9f-7195bfdb2efa",
+  "r2_key": "a/v1/c3c2bf6d-3691-460d-8e9f-7195bfdb2efa/57e3e0bd-6dcc-4ff9-8f13-d4ce2a5f78ec/flash-sale-promo.mp4",
+  "size": 4477310,
+  "url": "/__l5e/assets-v1/57e3e0bd-6dcc-4ff9-8f13-d4ce2a5f78ec/flash-sale-promo.mp4",
+  "version": 1
 }

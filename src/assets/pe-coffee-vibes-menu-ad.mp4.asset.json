@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "3845b0f3-786c-494d-8f05-7c6e7e02a00b",
-  "project_id": "014f0c65-3538-4bc1-813c-41bf322bc2fb",
-  "url": "/__l5e/assets-v1/3845b0f3-786c-494d-8f05-7c6e7e02a00b/coffee-vibes-menu-ad.mp4",
-  "r2_key": "a/v1/014f0c65-3538-4bc1-813c-41bf322bc2fb/3845b0f3-786c-494d-8f05-7c6e7e02a00b/coffee-vibes-menu-ad.mp4",
-  "original_filename": "coffee-vibes-menu-ad.mp4",
-  "size": 2413715,
   "content_type": "video/mp4",
-  "created_at": "2026-10-17T18:32:58Z"
+  "created_at": "2026-10-17T18:32:58Z",
+  "original_filename": "coffee-vibes-menu-ad.mp4",
+  "project_id": "c3c2bf6d-3691-460d-8e9f-7195bfdb2efa",
+  "r2_key": "a/v1/c3c2bf6d-3691-460d-8e9f-7195bfdb2efa/3845b0f3-786c-494d-8f05-7c6e7e02a00b/coffee-vibes-menu-ad.mp4",
+  "size": 2413715,
+  "url": "/__l5e/assets-v1/3845b0f3-786c-494d-8f05-7c6e7e02a00b/coffee-vibes-menu-ad.mp4",
+  "version": 1
 }

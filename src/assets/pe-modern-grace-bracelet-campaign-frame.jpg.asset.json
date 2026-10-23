@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "248b1af7-ec5c-4439-ab03-b0ea1bf9af66",
-  "project_id": "014f0c65-3538-4bc1-813c-41bf322bc2fb",
-  "url": "/__l5e/assets-v1/248b1af7-ec5c-4439-ab03-b0ea1bf9af66/modern-grace-bracelet-campaign-frame.jpg",
-  "r2_key": "a/v1/014f0c65-3538-4bc1-813c-41bf322bc2fb/248b1af7-ec5c-4439-ab03-b0ea1bf9af66/modern-grace-bracelet-campaign-frame.jpg",
-  "original_filename": "modern-grace-bracelet-campaign-frame.jpg",
-  "size": 103395,
   "content_type": "image/jpeg",
-  "created_at": "2026-10-17T18:32:32Z"
+  "created_at": "2026-10-17T18:32:32Z",
+  "original_filename": "modern-grace-bracelet-campaign-frame.jpg",
+  "project_id": "c3c2bf6d-3691-460d-8e9f-7195bfdb2efa",
+  "r2_key": "a/v1/c3c2bf6d-3691-460d-8e9f-7195bfdb2efa/248b1af7-ec5c-4439-ab03-b0ea1bf9af66/modern-grace-bracelet-campaign-frame.jpg",
+  "size": 103395,
+  "url": "/__l5e/assets-v1/248b1af7-ec5c-4439-ab03-b0ea1bf9af66/modern-grace-bracelet-campaign-frame.jpg",
+  "version": 1
 }
