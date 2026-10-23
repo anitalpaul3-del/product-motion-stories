@@ -51,24 +51,23 @@ export function PageShell({ children }: { children: ReactNode }) {
   );
 }
 
-export function SiteFooter({ onHome = false }: { onHome?: boolean }) {
+export function SiteFooter({ onHome = false, id }: { onHome?: boolean; id?: string }) {
   const toTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
   const menu = onHome ? (
-    ([["Home", "#top"], ["Work", "#work"], ["About", "#about"], ["Contact", "#contact"]] as const).map(([label, href]) => (
+    ([["Home", "#top"], ["Work", "#work"], ["Contact", "#contact"]] as const).map(([label, href]) => (
       <li key={href}><a href={href} className="footer-link">{label}</a></li>
     ))
   ) : (
     <>
       <li><Link to="/" className="footer-link">Home</Link></li>
       <li><Link to="/" hash="work" className="footer-link">Work</Link></li>
-      <li><Link to="/" hash="about" className="footer-link">About</Link></li>
       <li><Link to="/" hash="contact" className="footer-link">Contact</Link></li>
     </>
   );
   return (
-    <footer className="site-footer relative z-10 border-t border-border px-5 pb-8 pt-16 md:px-10">
-      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-12">
-        <div className="md:col-span-6">
+    <footer id={id} className="site-footer relative z-10 border-t border-border px-5 pb-8 pt-16 md:px-10">
+      <div className="mx-auto max-w-7xl">
+        <div className="max-w-xl">
           {onHome ? (
             <a href="#top" className="footer-brand inline-flex items-center gap-4" aria-label="Ultimate Visual, home">
               <img src={logoAsset.url} alt="" width={56} height={56} className="size-14 object-cover" />
@@ -84,18 +83,20 @@ export function SiteFooter({ onHome = false }: { onHome?: boolean }) {
             Turning imagination into cinematic motion — brand films, logo reveals and title sequences, one frame at a time.
           </p>
         </div>
-        <nav className="md:col-span-3" aria-label="Footer menu">
-          <p className="section-label">Menu</p>
-          <ul className="mt-5 space-y-3 text-sm font-medium uppercase tracking-wide">{menu}</ul>
-        </nav>
-        <div className="md:col-span-3">
-          <p className="section-label">Connect</p>
-          <ul className="mt-5 space-y-3 text-sm font-medium uppercase tracking-wide">
-            <li><a className="footer-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a></li>
-            <li><a className="footer-link" href="https://www.behance.net/" target="_blank" rel="noreferrer">Behance</a></li>
-            <li><a className="footer-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a></li>
-          </ul>
-          <a className="footer-link mt-6 inline-flex" href="mailto:hello@ultimatevisual.studio">hello@ultimatevisual.studio</a>
+        <div className="mt-12 flex flex-col gap-10 border-t border-border pt-10 sm:flex-row sm:items-start sm:justify-between">
+          <nav aria-label="Footer menu">
+            <p className="section-label">Menu</p>
+            <ul className="mt-5 space-y-3 text-sm font-medium uppercase tracking-wide">{menu}</ul>
+          </nav>
+          <div className="sm:text-right">
+            <p className="section-label">Connect</p>
+            <ul className="mt-5 space-y-3 text-sm font-medium uppercase tracking-wide">
+              <li><a className="footer-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a></li>
+              <li><a className="footer-link" href="https://www.behance.net/" target="_blank" rel="noreferrer">Behance</a></li>
+              <li><a className="footer-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a></li>
+            </ul>
+            <a className="footer-link mt-6 inline-flex" href="mailto:hello@ultimatevisual.studio">hello@ultimatevisual.studio</a>
+          </div>
         </div>
       </div>
       <div className="mx-auto mt-14 flex max-w-7xl flex-col gap-4 border-t border-border pt-6 font-mono text-xs uppercase text-muted-foreground md:flex-row md:items-center md:justify-between">

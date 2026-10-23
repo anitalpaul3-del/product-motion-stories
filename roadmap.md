@@ -15,3 +15,8 @@
 - [x] Remove the "Showreel / 2026" label from the hero.
 - [x] Add a full site footer (wordmark, menu, socials, email, back to top) on home and work pages.
 - [x] Visually verify the footer on home and a work page.
+
+# Home sections & footer columns
+- [x] Remove the "02 / About" and "03 / Get in touch" sections from the home page, keeping the footer.
+- [x] Put the footer Menu column on the left and the Connect column on the right.
+- [x] Verify home, a work page, and phone widths with no dead nav links.

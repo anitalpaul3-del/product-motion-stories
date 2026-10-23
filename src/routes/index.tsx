@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { ArrowDown, ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowDown, Menu, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import logoAsset from "@/assets/ultimate-visual-logo.png.asset.json";
@@ -273,7 +273,6 @@ function Portfolio() {
           <div className="hidden items-center gap-8 text-xs font-semibold uppercase md:flex">
             <a className="nav-link" href="#top">Home</a>
             <a className="nav-link" href="#work">Work</a>
-            <a className="nav-link" href="#about">About</a>
             <a className="nav-link" href="#contact">Contact</a>
           </div>
           <a href="#contact" className="cta-glow hidden rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase text-primary-foreground md:block">
@@ -285,7 +284,7 @@ function Portfolio() {
         </nav>
         {menuOpen && (
           <div className="mx-auto mt-2 flex max-w-7xl flex-col gap-1 rounded-2xl border border-border bg-nav p-3 text-lg font-semibold shadow-nav md:hidden">
-            {[["Home", "#top"], ["Work", "#work"], ["About", "#about"], ["Contact", "#contact"]].map(([label, href]) => (
+            {[["Home", "#top"], ["Work", "#work"], ["Contact", "#contact"]].map(([label, href]) => (
               <a key={href} href={href} className="rounded-xl px-4 py-3 hover:bg-accent" onClick={() => setMenuOpen(false)}>{label}</a>
             ))}
           </div>
@@ -344,37 +343,7 @@ function Portfolio() {
         </div>
       </section>
 
-      <section id="about" className="border-y border-border bg-panel px-5 py-24 md:px-10 md:py-36">
-        <div data-reveal="fade" className="reveal-up mx-auto grid max-w-7xl gap-16 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <p className="section-label">02 / About</p>
-            <div className="brand-emblem mt-10 aspect-square max-w-sm overflow-hidden border border-border">
-              <img src={logoAsset.url} alt="Ultimate Visual logo" width={1254} height={1254} loading="lazy" className="h-full w-full object-cover" />
-            </div>
-          </div>
-          <div className="md:col-span-8">
-            <p className="max-w-4xl text-4xl font-medium leading-[1.08] md:text-6xl">
-              I turn ideas into <span className="text-primary">images you can feel.</span> Working where design, rhythm and technology collide.
-            </p>
-            <div className="mt-16 grid gap-10 border-t border-border pt-8 sm:grid-cols-2">
-              <div><p className="font-mono text-xs uppercase text-muted-foreground">Capabilities</p><p className="mt-4 leading-8">Creative direction<br />2D &amp; 3D motion<br />Title design<br />Brand films</p></div>
-              <div><p className="font-mono text-xs uppercase text-muted-foreground">Approach</p><p className="mt-4 leading-8">Concept first<br />Frame by frame<br />Sound in sync<br />Detail obsessed</p></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="contact" className="relative overflow-hidden px-5 py-28 md:px-10 md:py-44">
-        <div className="contact-beam" aria-hidden="true" />
-        <div data-reveal="fade" className="reveal-up relative z-10 mx-auto max-w-7xl">
-          <p className="section-label">03 / Get in touch</p>
-          <h2 className="mt-8 max-w-5xl text-6xl font-semibold leading-[0.9] md:text-8xl lg:text-9xl">Have a story<br />to set in <span className="text-primary">motion?</span></h2>
-          <a href="mailto:hello@ultimatevisual.studio" className="contact-link mt-14 inline-flex items-center gap-4 border-b border-primary pb-2 text-xl font-medium md:text-3xl">
-            hello@ultimatevisual.studio <ArrowUpRight />
-          </a>
-          <SiteFooter onHome />
-        </div>
-      </section>
+      <SiteFooter onHome id="contact" />
       </div>
       <FluidCursor />
     </main>
