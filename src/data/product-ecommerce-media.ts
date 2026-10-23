@@ -14,11 +14,11 @@ export const productCopy: Record<string, ProductCopy> = {
     approach: "The shoe was separated into floating layers with clean callout lines and labels that land in rhythm, then reassembled into the hero product for a confident finish.",
     techniques: ["Exploded-view layering", "Animated callout lines", "Product compositing", "Smooth ease transitions"],
   },
-  "skincare-product-film": {
-    description: "Skincare product film — coming soon.",
-    overview: "A calm, premium skincare film. Video coming soon.",
-    approach: "Soft light, slow camera moves and gentle typography.",
-    techniques: ["Soft lighting", "Slow camera moves"],
+  "balance-drink-launch": {
+    description: "Unicity Balance Orange — a soft, sunny launch for a daily wellness stick.",
+    overview: "A short wellness promo for Unicity Balance. The orange drink stick sweeps into frame over warm peach and yellow curves, making a simple daily habit feel fresh and inviting.",
+    approach: "Smooth product glides and rounded colour shapes echo the citrus pack design, keeping the motion light, clean and made for vertical social feeds.",
+    techniques: ["Product glide & tilt", "Organic shape transitions", "Citrus colour palette", "Vertical social format"],
   },
   "headphones-hero-ad": {
     description: "Earbuds hero ad with bold retro rings in warm orange and gold.",
@@ -33,10 +33,10 @@ export const productCopy: Record<string, ProductCopy> = {
     techniques: ["Flat illustration animation", "UI scroll simulation", "Tap & pop micro-interactions", "Character hand rigging"],
   },
   "unboxing-motion-kit": {
-    description: "Unboxing motion kit — coming soon.",
-    overview: "A reusable unboxing animation kit. Video coming soon.",
-    approach: "Modular reveals built for any product.",
-    techniques: ["Modular reveals"],
+    description: "Reebonn luxury box — a floating 3D unboxing reveal in rich amber light.",
+    overview: "A premium unboxing film for Reebonn. The dark gift box hovers and turns under a sweeping beam of golden light before opening to reveal what's inside.",
+    approach: "A slow floating rotation, soft ground shadow and warm light sweeps build anticipation, so the lid lift feels like a true luxury moment.",
+    techniques: ["3D box modelling", "Floating rotation", "Light sweep passes", "Lid-open reveal"],
   },
   "modern-grace-bracelet-campaign": {
     description: "“9 Days 9 Styles” — a luxury bracelet reveal on flowing crimson silk.",
@@ -84,7 +84,7 @@ export const productCopy: Record<string, ProductCopy> = {
 
 export const productTitles = [
   "Sneaker Launch Spot",
-  "Skincare Product Film",
+  "Balance Drink Launch",
   "Headphones Hero Ad",
   "Flash Sale Promo",
   "Unboxing Motion Kit",
