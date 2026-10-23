@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 
 import logoAsset from "@/assets/ultimate-visual-logo.png.asset.json";
 import { Button } from "@/components/ui/button";
-import { CategoryCard } from "@/components/portfolio/shared";
+import { CategoryCard, SiteFooter } from "@/components/portfolio/shared";
 import { categories } from "@/data/portfolio";
 
 export const Route = createFileRoute("/")({
@@ -300,7 +300,7 @@ function Portfolio() {
         </div>
         <div className="hero-foreground relative z-10 mx-auto flex min-h-[calc(100svh-9rem)] max-w-7xl flex-col justify-between">
           <div className="flex items-center justify-between font-mono text-[10px] uppercase text-muted-foreground md:text-xs">
-            <span className="hero-meta">Motion graphics designer</span><span className="hero-meta">Showreel / 2026</span>
+            <span className="hero-meta">Motion graphics designer</span>
           </div>
           <div className="hero-lockup relative mx-auto w-full max-w-5xl">
             <div className="hero-logo-halo" aria-hidden="true" />
@@ -372,11 +372,7 @@ function Portfolio() {
           <a href="mailto:hello@ultimatevisual.studio" className="contact-link mt-14 inline-flex items-center gap-4 border-b border-primary pb-2 text-xl font-medium md:text-3xl">
             hello@ultimatevisual.studio <ArrowUpRight />
           </a>
-          <footer className="mt-28 flex flex-col justify-between gap-6 border-t border-border pt-6 font-mono text-xs uppercase text-muted-foreground md:flex-row">
-            <span>© 2026 Ultimate Visual</span>
-            <div className="flex gap-6"><a className="hover:text-foreground" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a><a className="hover:text-foreground" href="https://www.behance.net/" target="_blank" rel="noreferrer">Behance</a><a className="hover:text-foreground" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a></div>
-            <a className="hover:text-foreground" href="#top">Back to top ↑</a>
-          </footer>
+          <SiteFooter onHome />
         </div>
       </section>
       </div>
