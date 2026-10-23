@@ -14,4 +14,4 @@
 # Footer & hero cleanup
 - [x] Remove the "Showreel / 2026" label from the hero.
 - [x] Add a full site footer (wordmark, menu, socials, email, back to top) on home and work pages.
-- [ ] Visually verify the footer on home and a work page.
+- [x] Visually verify the footer on home and a work page.
