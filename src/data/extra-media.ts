@@ -10,7 +10,7 @@ const find = (map: Record<string, { url: string }>, suffix: string): string =>
 export const extraVideo = (slug: string) => find(mp4s, `mx-${slug}.mp4.asset.json`);
 export const extraFrame = (slug: string) => find(frames, `mx-${slug}-frame.jpg.asset.json`);
 
-export const uiTitles = ["Fitness App Walkthrough", "Travel Booking App", "Coffee Ordering App", "Tech Agency Website", "Onboarding Micro-interactions", "Smart Home UI Demo", "Music App Transitions", "Dashboard Prototype Motion"];
+export const uiTitles = ["Fitness App Walkthrough", "Travel Booking App", "Coffee Ordering App", "Tech Agency Website", "Onboarding Micro-interactions", "Wallet Setup Flow", "Music App Transitions"];
 export const fintechTitles = ["Crypto Wallet Launch", "Crypto Trading Platform", "Smart Card Wallet App", "Banking App Explainer", "AI Platform Teaser", "Data Dashboard Motion", "Payments Network Film"];
 export const extraProductTitles = ["Arctic Cod Liver Oil Ad"];
 
@@ -38,6 +38,18 @@ export const extraCopy: Record<string, ProductCopy> = {
     overview: "A full website walkthrough for a software development studio, moving from the “We Develop Tech Solutions That Matter” hero to a team photo mosaic and project cards.",
     approach: "A browser window glides through the page with a live cursor, photo tiles assembling into a grid and sections easing in so the site feels polished and alive.",
     techniques: ["Website scroll animation", "Photo mosaic build", "Cursor-led interactions", "Browser mockup motion"],
+  },
+  "onboarding-micro-interactions": {
+    description: "Playful illustrated onboarding — swipe through, get inspired, start optimising every task.",
+    overview: "A real-device demo of a productivity app's onboarding: colourful illustrated screens in pink, peach and orange guide the user through messages like \u201cWork more effectively\u201d and \u201cOptimise every task\u201d.",
+    approach: "Each swipe shifts the background colour while characters and props bounce into place, so small micro-interactions make the first minute of the app feel friendly and fun.",
+    techniques: ["Swipe page transitions", "Colour-shift backgrounds", "Character pop-in animation", "On-device prototype"],
+  },
+  "wallet-setup-flow": {
+    description: "A calm, secure wallet setup — recovery key, 2FA and device key step by step.",
+    overview: "A minimal iPhone flow for securing a crypto wallet: a soft cyan glow welcomes the user, then the recovery key is entered and each security step — device key, 2FA, recovery key — checks off.",
+    approach: "Clean white screens, a glowing gradient intro and gentle checklist animations keep a technical security task feeling simple, safe and reassuring.",
+    techniques: ["Gradient glow intro", "Typing & keyboard interaction", "Progress checklist animation", "Minimal UI pacing"],
   },
   "crypto-wallet-launch": {
     description: "A dark crypto wallet app — dashboard, cards and live balances in one glide.",
