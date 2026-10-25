@@ -69,6 +69,18 @@ export const extraCopy: Record<string, ProductCopy> = {
     approach: "Neon-blue light bars, HUD frames and slow reveals build a sci-fi mood that makes complex technology feel powerful and simple.",
     techniques: ["Neon light bars", "HUD interface build", "Glow & bloom passes", "Cinematic reveals"],
   },
+  "data-dashboard-motion": {
+    description: "A clean analytics dashboard in motion — ratings, reviews and live charts.",
+    overview: "A product walkthrough of a reviews dashboard: key numbers like a 4.33 average rating and 2,155 requests light up as the cursor moves, while line and bar charts redraw to show each metric.",
+    approach: "Soft white UI on a navy header, with smooth hover states and charts that morph between line and bar views so the data feels easy to read and alive.",
+    techniques: ["Chart morph animation", "Cursor-led interactions", "Stat card highlights", "Dashboard UI motion"],
+  },
+  "payments-network-film": {
+    description: "A crypto trading promo — “The market only rewards discipline”.",
+    overview: "A bold, blue-toned film for a trading platform. Floating Bitcoin and Solana cards, glossy shapes and a rising chart carry the message from trading with no plan to structured execution.",
+    approach: "Kinetic text and 3D glass forms glide through bright blue gradients, with the camera tilting across chart panels to make discipline and strategy feel clear and premium.",
+    techniques: ["Kinetic typography", "3D glass shapes", "Chart panel camera moves", "Gradient lighting"],
+  },
   "arctic-cod-liver-oil-ad": {
     description: "Arctic-D Cod Liver Oil — a fresh, natural ad for heart and brain health.",
     overview: "A clean product ad for Arctic-D Cod Liver Oil. The bottle stands on a stone pedestal among green leaves while short messages share its omega-3, heart and brain benefits.",
