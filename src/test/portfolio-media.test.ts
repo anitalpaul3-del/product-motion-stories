@@ -22,4 +22,14 @@ describe("Portfolio media", () => {
       expect(project.thumbnail).toBeUndefined();
     }
   });
+
+  it("gives the Social & Advertising videos their own preview frames", () => {
+    const filled = getProjects("social-advertising").filter((project) => project.video);
+    expect(filled.map((project) => project.slug)).toEqual(
+      expect.arrayContaining(["habla-cadabra-launch-countdown", "cassava-trainers-summer-promo", "ultracell-limited-edition-film"]),
+    );
+    for (const project of filled) {
+      expect(project.thumbnail).toBeTruthy();
+    }
+  });
 });

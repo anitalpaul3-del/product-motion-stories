@@ -17,6 +17,7 @@ import productEcommerceAsset from "@/assets/product-ecommerce.jpg.asset.json";
 
 import { productCopy, productTitles, productVideo, productFrame } from "@/data/product-ecommerce-media";
 import { extraCopy, extraVideo, extraFrame, uiTitles, fintechTitles, extraProductTitles } from "@/data/extra-media";
+import { socialCopy, socialTitles, socialAdVideo, socialAdFrame } from "@/data/social-ad-media";
 
 const productEcommerce = productEcommerceAsset.url;
 
@@ -73,7 +74,7 @@ const seed: Record<string, { titles: string[]; tags: string[]; software: string[
   "brand-logo": { titles: ["Logo Reveal", "Brand Identity Animation", "Technology Brand Logo", "Luxury Brand Animation", "Animated Brand Guidelines"], tags: [], software: ["After Effects", "Illustrator"] },
   "product-ecommerce": { titles: [...productTitles, ...extraProductTitles], tags: ["Product", "E-commerce", "Compositing"], software: ["After Effects", "Cinema 4D", "Photoshop"] },
   "fintech-tech": { titles: fintechTitles, tags: ["Fintech", "Data viz", "UI motion"], software: ["After Effects", "Figma", "Cinema 4D"] },
-  "social-advertising": { titles: ["Instagram Reels Pack", "TikTok Brand Ad", "Event Countdown Series", "Kinetic Type Promo", "Story Ads Campaign"], tags: ["Social", "Advertising", "Kinetic type"], software: ["After Effects", "Premiere Pro"] },
+  "social-advertising": { titles: [...socialTitles, "Instagram Reels Pack", "TikTok Brand Ad", "Event Countdown Series", "Kinetic Type Promo", "Story Ads Campaign"], tags: ["Social", "Advertising", "Kinetic type"], software: ["After Effects", "Premiere Pro"] },
   "ui-ux-app": { titles: uiTitles, tags: ["UI/UX", "Micro-interactions", "Prototype"], software: ["Figma", "After Effects", "Rive"] },
   "explainer-corporate": { titles: ["Company Vision Film", "SaaS Product Explainer", "Annual Report Motion", "Healthcare Process Story", "Training Module Series"], tags: ["Explainer", "Storytelling", "Illustration"], software: ["After Effects", "Illustrator"] },
   "3d-product": { titles: ["Smartwatch CGI Spot", "Perfume Bottle Film", "Earbuds Exploded View", "Glass Abstract Loop", "Gaming Controller Reveal"], tags: ["3D", "CGI", "Lighting"], software: ["Cinema 4D", "Redshift", "Blender"] },
@@ -93,6 +94,8 @@ export const projects: Project[] = categories.flatMap((cat) =>
     ...(productVideo(slugify(title)) ? { video: productVideo(slugify(title)) } : {}),
     ...(extraFrame(slugify(title)) ? { thumbnail: extraFrame(slugify(title)) } : {}),
     ...(extraVideo(slugify(title)) ? { video: extraVideo(slugify(title)) } : {}),
+    ...(socialAdFrame(slugify(title)) ? { thumbnail: socialAdFrame(slugify(title)) } : {}),
+    ...(socialAdVideo(slugify(title)) ? { video: socialAdVideo(slugify(title)) } : {}),
     tags: seed[cat.slug]?.tags ?? [],
     description: `${title} — a ${cat.title.toLowerCase()} piece focused on rhythm, clarity and impact.`,
     overview: `${title} was created to show how motion can turn a static idea into a memorable moment. The goal: communicate the message in seconds and leave a lasting impression.`,
