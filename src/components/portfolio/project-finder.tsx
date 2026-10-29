@@ -85,7 +85,7 @@ export function ProjectFinder() {
           <Textarea id="project-brief" value={brief} onChange={(e) => setBrief(e.target.value)} disabled={busy} maxLength={3000} rows={5} placeholder="I’m launching a skincare brand and need a short, elegant product film for Instagram. Think clean lighting, close-up details, and a premium feel…" className="resize-y bg-secondary leading-relaxed" />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-xs text-muted-foreground">{brief.length.toLocaleString()} / 3,000</span>
-            {busy ? <Button type="button" variant="outline" onClick={stop}><Square /> Stop</Button> : <Button type="submit"><Sparkles /> {result ? "Find new matches" : "Find my matches"}</Button>}
+            {busy ? <Button key="stop" type="button" variant="outline" onClick={(event) => { event.preventDefault(); stop(); }}><Square /> Stop</Button> : <Button key="submit" type="submit"><Sparkles /> {result ? "Find new matches" : "Find my matches"}</Button>}
           </div>
         </form>
         <div aria-live="polite" aria-busy={busy}>
