@@ -17,6 +17,14 @@ export function ProjectFinder() {
   const abort = useRef<AbortController | null>(null);
   useEffect(() => () => abort.current?.abort(), []);
 
+  function stop() {
+    abort.current?.abort();
+    abort.current = null;
+    setBusy(false);
+    setError("");
+    setMessage("Request stopped. Your brief is still here.");
+  }
+
   async function submit(event: FormEvent) {
     event.preventDefault();
     const input = projectBriefSchema.safeParse({ brief });
@@ -36,6 +44,7 @@ export function ProjectFinder() {
       let pending = "";
       let completed = false;
       const consume = (line: string) => {
+        if (controller.signal.aborted) return;
         if (!line.trim()) return;
         const event = JSON.parse(line);
         if (event.type === "result") { setResult(recommendationSchema.parse(event.data)); setMessage(""); completed = true; }
@@ -53,13 +62,15 @@ export function ProjectFinder() {
       pending += decoder.decode(); consume(pending);
       if (!completed) throw new Error("The connection ended before recommendations were ready.");
     } catch (err) {
-      if (controller.signal.aborted) setMessage("Request stopped. Your brief is still here.");
-      else { setError(err instanceof Error ? err.message : "Recommendations are temporarily unavailable."); setMessage(""); }
+      if (abort.current === controller) {
+        if (controller.signal.aborted) setMessage("Request stopped. Your brief is still here.");
+        else { setError(err instanceof Error ? err.message : "Recommendations are temporarily unavailable."); setMessage(""); }
+      }
     } finally { if (abort.current === controller) { abort.current = null; setBusy(false); } }
   }
 
   return (
-    <Dialog open={open} onOpenChange={(next) => { if (!next) abort.current?.abort(); setOpen(next); }}>
+    <Dialog open={open} onOpenChange={(next) => { if (!next && busy) stop(); setOpen(next); }}>
       <DialogTrigger asChild>
         <Button className="project-finder-launch shadow-nav" size="lg"><Sparkles /> Find relevant work</Button>
       </DialogTrigger>
@@ -74,7 +85,7 @@ export function ProjectFinder() {
           <Textarea id="project-brief" value={brief} onChange={(e) => setBrief(e.target.value)} disabled={busy} maxLength={3000} rows={5} placeholder="I’m launching a skincare brand and need a short, elegant product film for Instagram. Think clean lighting, close-up details, and a premium feel…" className="resize-y bg-secondary leading-relaxed" />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-xs text-muted-foreground">{brief.length.toLocaleString()} / 3,000</span>
-            {busy ? <Button type="button" variant="outline" onClick={() => abort.current?.abort()}><Square /> Stop</Button> : <Button type="submit"><Sparkles /> {result ? "Find new matches" : "Find my matches"}</Button>}
+            {busy ? <Button type="button" variant="outline" onClick={stop}><Square /> Stop</Button> : <Button type="submit"><Sparkles /> {result ? "Find new matches" : "Find my matches"}</Button>}
           </div>
         </form>
         <div aria-live="polite" aria-busy={busy}>

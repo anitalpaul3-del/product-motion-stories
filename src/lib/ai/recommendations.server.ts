@@ -82,12 +82,13 @@ export async function handleRecommendations(request: Request): Promise<Response>
         send({ type: "status", message: "Matching your brief to the portfolio…" });
         let chunk = first;
         let refusal = false;
-        while (!chunk.done) {
+        while (!chunk.done && !request.signal.aborted) {
           if (chunk.value.type === "error") throw chunk.value.error;
           if (chunk.value.type === "reasoning-delta") send({ type: "progress" });
           if (chunk.value.type === "finish" && chunk.value.finishReason === "content-filter") refusal = true;
           chunk = await iterator.next();
         }
+        if (request.signal.aborted) return;
         if (refusal) { send({ type: "error", message: "The AI declined this request. No recommendations were generated." }); }
         else {
           const output = await result.output;
@@ -98,7 +99,7 @@ export async function handleRecommendations(request: Request): Promise<Response>
         if (!request.signal.aborted) send({ type: "error", message: upstreamStatus >= 400 ? upstreamMessage : error instanceof Error && error.message.startsWith("No relevant playable") ? error.message : "The AI could not produce recommendations for this brief. Please try again later." });
       } finally { controller.close(); }
     },
-    async cancel() { await iterator.return?.(); },
+    async cancel() { try { await iterator.return?.(); } catch { /* Explicit cancellation is expected. */ } },
   });
   return new Response(body, { headers: getLovableAiGatewayResponseHeaders(upstreamHeaders, { "Content-Type": "application/x-ndjson", "Cache-Control": "no-store, no-transform" }) });
 }
