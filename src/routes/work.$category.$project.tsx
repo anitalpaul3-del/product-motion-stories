@@ -14,7 +14,8 @@ export const Route = createFileRoute("/work/$category/$project")({
   head: ({ loaderData }) => {
     const t = loaderData ? `${loaderData.project.title} — Ultimate Visual` : "Not found — Ultimate Visual";
     const d = loaderData?.project.description ?? "Project not found.";
-    return { meta: [{ title: t }, { name: "description", content: d }, { property: "og:title", content: t }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }] };
+    const image = loaderData?.project.thumbnail;
+    return { meta: [{ title: t }, { name: "description", content: d }, { property: "og:title", content: t }, { property: "og:description", content: d }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }, ...(image?.startsWith("https://") ? [{ property: "og:image", content: image }, { name: "twitter:image", content: image }] : [])] };
   },
   notFoundComponent: () => <PageShell><h1 className="text-4xl font-semibold">Project not found</h1><div className="mt-6"><BackLink to="/" label="All work" /></div></PageShell>,
   component: ProjectPage,

@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as ApiRecommendationsRouteImport } from './routes/api/recommendations'
 import { Route as WorkCategoryIndexRouteImport } from './routes/work.$category.index'
 import { Route as WorkCategoryProjectRouteImport } from './routes/work.$category.$project'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiRecommendationsRoute = ApiRecommendationsRouteImport.update({
+  id: '/api/recommendations',
+  path: '/api/recommendations',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkCategoryIndexRoute = WorkCategoryIndexRouteImport.update({
@@ -31,30 +37,47 @@ const WorkCategoryProjectRoute = WorkCategoryProjectRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/api/recommendations': typeof ApiRecommendationsRoute
   '/work/$category/$project': typeof WorkCategoryProjectRoute
   '/work/$category/': typeof WorkCategoryIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/api/recommendations': typeof ApiRecommendationsRoute
   '/work/$category/$project': typeof WorkCategoryProjectRoute
   '/work/$category': typeof WorkCategoryIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/api/recommendations': typeof ApiRecommendationsRoute
   '/work/$category/$project': typeof WorkCategoryProjectRoute
   '/work/$category/': typeof WorkCategoryIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/work/$category/$project' | '/work/$category/'
+  fullPaths:
+    | '/'
+    | '/api/recommendations'
+    | '/work/$category/$project'
+    | '/work/$category/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/work/$category/$project' | '/work/$category'
-  id: '__root__' | '/' | '/work/$category/$project' | '/work/$category/'
+  to:
+    | '/'
+    | '/api/recommendations'
+    | '/work/$category/$project'
+    | '/work/$category'
+  id:
+    | '__root__'
+    | '/'
+    | '/api/recommendations'
+    | '/work/$category/$project'
+    | '/work/$category/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  ApiRecommendationsRoute: typeof ApiRecommendationsRoute
   WorkCategoryProjectRoute: typeof WorkCategoryProjectRoute
   WorkCategoryIndexRoute: typeof WorkCategoryIndexRoute
 }
@@ -66,6 +89,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/recommendations': {
+      id: '/api/recommendations'
+      path: '/api/recommendations'
+      fullPath: '/api/recommendations'
+      preLoaderRoute: typeof ApiRecommendationsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work/$category/': {
@@ -87,6 +117,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  ApiRecommendationsRoute: ApiRecommendationsRoute,
   WorkCategoryProjectRoute: WorkCategoryProjectRoute,
   WorkCategoryIndexRoute: WorkCategoryIndexRoute,
 }
