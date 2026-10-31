@@ -12,7 +12,7 @@
 ## Project architecture
 
 - Home stays a single scrolling page with anchored sections; category and project detail pages live at /work/$category and /work/$category/$project so each piece is shareable.
-- All portfolio content lives in src/data/portfolio.ts; pages and cards read from it so work can be updated in one place.
+- Portfolio pages and cards read src/data/portfolio.ts, which assembles category media and copy modules; shared uploads reuse existing asset pointers to avoid duplicating stored videos.
 - Project media is optional and separate from category covers; render playable supplied videos with extracted frame posters, and preserve empty media slots when no video exists.
 - Category cards and project detail pages share ProjectVideo for consistent accessible click-to-toggle playback without native controls.
 - Store visual styling in semantic tokens and global motion utilities; this keeps the high-contrast art direction consistent across sections.
