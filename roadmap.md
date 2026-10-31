@@ -24,4 +24,4 @@
 # AI project finder
 - [x] Add a project brief dialog available across portfolio pages.
 - [x] Connect AI Gateway recommendations to actual playable work with explanations.
-- [ ] Verify real recommendations, navigation, cancellation, and error handling.
+- [x] Verify real recommendations, navigation, cancellation, and error handling.
