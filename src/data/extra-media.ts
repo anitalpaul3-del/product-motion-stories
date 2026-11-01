@@ -10,11 +10,17 @@ const find = (map: Record<string, { url: string }>, suffix: string): string =>
 export const extraVideo = (slug: string) => find(mp4s, `mx-${slug}.mp4.asset.json`);
 export const extraFrame = (slug: string) => find(frames, `mx-${slug}-frame.jpg.asset.json`);
 
-export const uiTitles = ["Fitness App Walkthrough", "Travel Booking App", "Coffee Ordering App", "Tech Agency Website", "Onboarding Micro-interactions", "Wallet Setup Flow", "Music App Transitions"];
+export const uiTitles = ["Fitness App Walkthrough", "Travel Booking App", "Coffee Ordering App", "Tech Agency Website", "Onboarding Micro-interactions", "Wallet Setup Flow", "Music App Transitions", "Smart Home UI Demo"];
 export const fintechTitles = ["Crypto Wallet Launch", "Crypto Trading Platform", "Smart Card Wallet App", "Banking App Explainer", "AI Platform Teaser", "Data Dashboard Motion", "Payments Network Film"];
 export const extraProductTitles = ["Arctic Cod Liver Oil Ad"];
 
 export const extraCopy: Record<string, ProductCopy> = {
+  "smart-home-ui-demo": {
+    description: "A colourful smart-home app demo connecting room controls, connected devices and responsive lighting in one fluid journey.",
+    overview: "A ten-second interface presentation that opens on a home dashboard with room tabs, environmental readings and connected-device cards. A smart lamp expands into a dedicated control screen, where a circular brightness dial, power control and lighting modes turn everyday home settings into a clear visual sequence.",
+    approach: "A peach stage keeps the phone interface in focus before close-ups bring the lighting controls forward. Pastel device cards give way to a vivid violet lamp screen, with expanding panels and animated brightness changes making the relationship between touch and response easy to follow.",
+    techniques: ["Device-card expansion", "Circular brightness-dial animation", "Lighting-mode transitions", "Interface close-up choreography"],
+  },
   "fitness-app-walkthrough": {
     description: "A home-workout app walkthrough — pick a style, start a round, train along.",
     overview: "A clean walkthrough of a fitness app: the user chooses a workout type like yoga, cardio or meditation, opens a round and follows a live trainer video, all on soft neutral screens.",
