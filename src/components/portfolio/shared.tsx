@@ -82,6 +82,9 @@ export function SiteFooter({ onHome = false, id }: { onHome?: boolean; id?: stri
           <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
             Turning imagination into cinematic motion — brand films, logo reveals and title sequences, one frame at a time.
           </p>
+          <a className="btn-sweep mt-6 inline-flex items-center gap-2 rounded-full border border-border px-4 py-2 font-mono text-xs uppercase" href="mailto:hello@ultimatevisual.studio">
+            Contact me
+          </a>
         </div>
         <div className="mt-12 flex flex-col gap-10 border-t border-border pt-10 sm:flex-row sm:items-start sm:justify-between">
           <nav aria-label="Footer menu">
@@ -92,10 +95,8 @@ export function SiteFooter({ onHome = false, id }: { onHome?: boolean; id?: stri
             <p className="section-label">Connect</p>
             <ul className="mt-5 space-y-3 text-sm font-medium uppercase tracking-wide">
               <li><a className="footer-link" href="https://www.instagram.com/" target="_blank" rel="noreferrer">Instagram</a></li>
-              <li><a className="footer-link" href="https://www.behance.net/" target="_blank" rel="noreferrer">Behance</a></li>
               <li><a className="footer-link" href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a></li>
             </ul>
-            <a className="footer-link mt-6 inline-flex" href="mailto:hello@ultimatevisual.studio">hello@ultimatevisual.studio</a>
           </div>
         </div>
       </div>
