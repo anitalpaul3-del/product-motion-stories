@@ -29,3 +29,8 @@
 - [x] Match all six uploaded videos to accurate cards, preserving unmatched empty cards.
 - [x] Add video-frame previews and project descriptions.
 - [x] Verify cards, project navigation and enlarged playback.
+
+# New upload duplicate check
+- [ ] Compare all four uploads with existing portfolio videos and skip repeats.
+- [ ] Add only unique footage with a matching title, description and video-frame preview.
+- [ ] Verify the new card and preserve original videos.
