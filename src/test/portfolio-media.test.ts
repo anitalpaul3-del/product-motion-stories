@@ -8,10 +8,10 @@ describe("Portfolio media", () => {
     expect(smartHome[0]?.categorySlug).toBe("ui-ux-app");
     expect(smartHome[0]?.video).toContain("mx-smart-home-ui-demo.mp4");
     expect(smartHome[0]?.thumbnail).toContain("mx-smart-home-ui-demo-frame.jpg");
-    for (const [filename, category] of [
-      ["mx-data-dashboard-motion.mp4", "fintech-tech"],
-      ["mx-payments-network-film.mp4", "fintech-tech"],
-      ["sa-birthday-reel.mp4", "social-advertising"],
+    for (const { filename, category } of [
+      { filename: "mx-data-dashboard-motion.mp4", category: "fintech-tech" },
+      { filename: "mx-payments-network-film.mp4", category: "fintech-tech" },
+      { filename: "sa-birthday-reel.mp4", category: "social-advertising" },
     ]) {
       const matches = projects.filter((project) => project.video?.endsWith(filename));
       expect(matches).toHaveLength(1);

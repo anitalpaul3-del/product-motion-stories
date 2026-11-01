@@ -31,6 +31,6 @@
 - [x] Verify cards, project navigation and enlarged playback.
 
 # New upload duplicate check
-- [ ] Compare all four uploads with existing portfolio videos and skip repeats.
-- [ ] Add only unique footage with a matching title, description and video-frame preview.
-- [ ] Verify the new card and preserve original videos.
+- [x] Compare all four uploads with existing portfolio videos and skip repeats.
+- [x] Add only unique footage with a matching title, description and video-frame preview.
+- [x] Verify the new card and preserve original videos.
