@@ -26,6 +26,6 @@
 - [x] Connect AI Gateway recommendations to actual playable work with explanations.
 - [x] Verify real recommendations, navigation, cancellation, and error handling.
 # Explainer & Corporate uploads
-- [ ] Match all six uploaded videos to accurate cards, preserving unmatched empty cards.
-- [ ] Add video-frame previews and project descriptions.
-- [ ] Verify cards, project navigation and enlarged playback.
+- [x] Match all six uploaded videos to accurate cards, preserving unmatched empty cards.
+- [x] Add video-frame previews and project descriptions.
+- [x] Verify cards, project navigation and enlarged playback.
