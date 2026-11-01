@@ -2,6 +2,22 @@ import { describe, expect, it } from "vitest";
 import { categories, getProjects, projects } from "@/data/portfolio";
 
 describe("Portfolio media", () => {
+  it("adds the new Smart Home UI Demo once while retaining reuploaded videos only in their original categories", () => {
+    const smartHome = projects.filter((project) => project.slug === "smart-home-ui-demo");
+    expect(smartHome).toHaveLength(1);
+    expect(smartHome[0]?.categorySlug).toBe("ui-ux-app");
+    expect(smartHome[0]?.video).toContain("mx-smart-home-ui-demo.mp4");
+    expect(smartHome[0]?.thumbnail).toContain("mx-smart-home-ui-demo-frame.jpg");
+    for (const { filename, category } of [
+      { filename: "mx-data-dashboard-motion.mp4", category: "fintech-tech" },
+      { filename: "mx-payments-network-film.mp4", category: "fintech-tech" },
+      { filename: "sa-birthday-reel.mp4", category: "social-advertising" },
+    ]) {
+      const matches = projects.filter((project) => project.video?.endsWith(filename));
+      expect(matches).toHaveLength(1);
+      expect(matches[0]?.categorySlug).toBe(category);
+    }
+  });
   it("keeps the three unique uploads in Explainer & Corporate and leaves unmatched cards empty", () => {
     const corporate = getProjects("explainer-corporate");
     expect(corporate.filter((project) => project.video).map((project) => project.slug)).toEqual([
