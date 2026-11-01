@@ -2,11 +2,10 @@ import { describe, expect, it } from "vitest";
 import { categories, getProjects, projects } from "@/data/portfolio";
 
 describe("Portfolio media", () => {
-  it("places all six uploads in Explainer & Corporate and leaves unmatched cards empty", () => {
+  it("keeps the three unique uploads in Explainer & Corporate and leaves unmatched cards empty", () => {
     const corporate = getProjects("explainer-corporate");
     expect(corporate.filter((project) => project.video).map((project) => project.slug)).toEqual([
-      "saas-product-explainer", "corporate-presentation-film", "trading-risk-explainer",
-      "study-desk-product-explainer", "hoody-chips-brand-film", "wallet-security-explainer",
+      "saas-product-explainer", "corporate-presentation-film", "study-desk-product-explainer",
     ]);
     for (const slug of ["company-vision-film", "annual-report-motion", "healthcare-process-story", "training-module-series"]) {
       const project = corporate.find((item) => item.slug === slug);
@@ -16,6 +15,17 @@ describe("Portfolio media", () => {
     }
     for (const project of corporate.filter((item) => item.video)) {
       expect(project.thumbnail).toBeTruthy();
+    }
+  });
+
+  it("removes repeated Explainer cards while preserving the original videos", () => {
+    const corporate = getProjects("explainer-corporate");
+    for (const slug of ["trading-risk-explainer", "hoody-chips-brand-film", "wallet-security-explainer"]) {
+      expect(corporate.some((project) => project.slug === slug)).toBe(false);
+    }
+    for (const video of ["mx-payments-network-film.mp4", "sa-hoody-chips.mp4", "mx-wallet-setup-flow.mp4"]) {
+      expect(projects.some((project) => project.categorySlug !== "explainer-corporate" && project.video?.endsWith(video))).toBe(true);
+      expect(corporate.some((project) => project.video?.endsWith(video))).toBe(false);
     }
   });
 
