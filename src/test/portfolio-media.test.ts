@@ -24,10 +24,7 @@ describe("Portfolio media", () => {
       "company-vision-film", "saas-product-explainer", "healthcare-process-story", "corporate-presentation-film", "study-desk-product-explainer", "finance-dashboard-explainer", "digital-experience-showcase",
     ]);
     for (const slug of ["annual-report-motion", "training-module-series"]) {
-      const project = corporate.find((item) => item.slug === slug);
-      expect(project).toBeDefined();
-      expect(project?.video).toBeUndefined();
-      expect(project?.thumbnail).toBeUndefined();
+      expect(corporate.some((item) => item.slug === slug)).toBe(false);
     }
     for (const project of corporate.filter((item) => item.video)) {
       expect(project.thumbnail).toBeTruthy();
