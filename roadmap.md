@@ -36,6 +36,6 @@
 - [x] Verify the new card and preserve original videos.
 
 # Explainer & Corporate additions
-- [ ] Check the four uploads for repeats and match unique videos to suitable cards.
-- [ ] Add video descriptions, frame previews, and a matching homepage category picture.
-- [ ] Verify category cards, enlarged playback, and the homepage picture.
+- [x] Check the four uploads for repeats and match unique videos to suitable cards.
+- [x] Add video descriptions, frame previews, and a matching homepage category picture.
+- [x] Verify category cards, enlarged playback, and the homepage picture.
