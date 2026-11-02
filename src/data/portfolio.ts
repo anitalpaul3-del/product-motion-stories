@@ -2,7 +2,7 @@
 // Swap `cover` / `thumbnail` with any imported image, and set `video` to an mp4 URL.
 import orbit from "@/assets/project-orbit.jpg";
 import pulse from "@/assets/project-pulse.jpg";
-import flux from "@/assets/project-flux.jpg";
+import explainerCover from "@/assets/ec-company-vision-film-frame.jpg.asset.json";
 import form from "@/assets/project-form.jpg";
 import logobrandAsset from "@/assets/logobrand.jpg.asset.json";
 import brandVideo1Asset from "@/assets/brand-logo-video-1.mp4.asset.json";
@@ -67,7 +67,7 @@ export const categories: Category[] = [
   { slug: "fintech-tech", title: "Fintech & Tech", description: "Clear, confident motion for complex technology.", cover: coverFintech, shape: "triangle" },
   { slug: "social-advertising", title: "Social & Advertising", description: "Fast, punchy ads designed for every feed.", cover: form, shape: "ring" },
   { slug: "ui-ux-app", title: "UI/UX & App Motion", description: "Interface animation and app walkthroughs.", cover: coverUiUx, shape: "square" },
-  { slug: "explainer-corporate", title: "Explainer & Corporate", description: "Stories that make big ideas simple.", cover: flux, shape: "circle" },
+  { slug: "explainer-corporate", title: "Explainer & Corporate", description: "Stories that make big ideas simple.", cover: explainerCover.url, shape: "circle" },
   { slug: "3d-product", title: "3D & Product Animation", description: "Photoreal CGI and stylised 3D product films.", cover: orbit, shape: "triangle" },
 ];
 
