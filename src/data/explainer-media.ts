@@ -15,8 +15,8 @@ import visionFrame from "@/assets/ec-company-vision-film-frame.jpg.asset.json";
 import type { ProductCopy } from "@/data/product-ecommerce-media";
 
 export const explainerTitles = [
-  "Company Vision Film", "SaaS Product Explainer", "Annual Report Motion",
-  "Healthcare Process Story", "Training Module Series", "Corporate Presentation Film",
+  "Company Vision Film", "SaaS Product Explainer",
+  "Healthcare Process Story", "Corporate Presentation Film",
   "Study Desk Product Explainer",
   "Finance Dashboard Explainer", "Digital Experience Showcase",
 ];
