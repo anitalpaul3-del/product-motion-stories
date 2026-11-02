@@ -34,3 +34,8 @@
 - [x] Compare all four uploads with existing portfolio videos and skip repeats.
 - [x] Add only unique footage with a matching title, description and video-frame preview.
 - [x] Verify the new card and preserve original videos.
+
+# Explainer & Corporate additions
+- [x] Check the four uploads for repeats and match unique videos to suitable cards.
+- [x] Add video descriptions, frame previews, and a matching homepage category picture.
+- [x] Verify category cards, enlarged playback, and the homepage picture.

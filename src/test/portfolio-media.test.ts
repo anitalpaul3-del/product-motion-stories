@@ -18,12 +18,12 @@ describe("Portfolio media", () => {
       expect(matches[0]?.categorySlug).toBe(category);
     }
   });
-  it("keeps the three unique uploads in Explainer & Corporate and leaves unmatched cards empty", () => {
+  it("fills suitable Explainer cards with all unique uploads and leaves unmatched cards empty", () => {
     const corporate = getProjects("explainer-corporate");
     expect(corporate.filter((project) => project.video).map((project) => project.slug)).toEqual([
-      "saas-product-explainer", "corporate-presentation-film", "study-desk-product-explainer",
+      "company-vision-film", "saas-product-explainer", "healthcare-process-story", "corporate-presentation-film", "study-desk-product-explainer", "finance-dashboard-explainer", "digital-experience-showcase",
     ]);
-    for (const slug of ["company-vision-film", "annual-report-motion", "healthcare-process-story", "training-module-series"]) {
+    for (const slug of ["annual-report-motion", "training-module-series"]) {
       const project = corporate.find((item) => item.slug === slug);
       expect(project).toBeDefined();
       expect(project?.video).toBeUndefined();
@@ -31,6 +31,15 @@ describe("Portfolio media", () => {
     }
     for (const project of corporate.filter((item) => item.video)) {
       expect(project.thumbnail).toBeTruthy();
+    }
+  });
+
+  it("includes each new Explainer video exactly once across the portfolio", () => {
+    for (const slug of ["company-vision-film", "healthcare-process-story", "finance-dashboard-explainer", "digital-experience-showcase"]) {
+      const project = projects.find((item) => item.categorySlug === "explainer-corporate" && item.slug === slug);
+      expect(project?.video).toContain(`ec-${slug}.mp4`);
+      expect(project?.thumbnail).toContain(`ec-${slug}-frame.jpg`);
+      expect(projects.filter((item) => item.video === project?.video)).toHaveLength(1);
     }
   });
 
