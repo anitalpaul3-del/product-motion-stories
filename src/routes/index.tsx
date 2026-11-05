@@ -331,7 +331,7 @@ function Portfolio() {
 
       <section id="work" className="home-work scroll-mt-28 px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
-          <div data-reveal="mask" className="reveal-mask mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-border pb-6 md:mb-12">
+          <div data-reveal className="reveal-up mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-border pb-6 md:mb-12">
             <div>
               <p className="section-label">Selected work</p>
               <h2 className="mt-4 text-4xl font-semibold md:text-6xl">Frames that move.</h2>
