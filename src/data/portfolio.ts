@@ -19,6 +19,7 @@ import { productCopy, productTitles, productVideo, productFrame } from "@/data/p
 import { extraCopy, extraVideo, extraFrame, uiTitles, fintechTitles, extraProductTitles } from "@/data/extra-media";
 import { socialCopy, socialTitles, socialAdVideo, socialAdFrame } from "@/data/social-ad-media";
 import { explainerCopy, explainerTitles, explainerMedia } from "@/data/explainer-media";
+import { threeDCopy, threeDTitles, threeDVideo, threeDFrame } from "@/data/three-d-media";
 
 const productEcommerce = productEcommerceAsset.url;
 
@@ -78,7 +79,7 @@ const seed: Record<string, { titles: string[]; tags: string[]; software: string[
   "social-advertising": { titles: [...socialTitles], tags: ["Social", "Advertising", "Kinetic type"], software: ["After Effects", "Premiere Pro"] },
   "ui-ux-app": { titles: uiTitles, tags: ["UI/UX", "Micro-interactions", "Prototype"], software: ["Figma", "After Effects", "Rive"] },
   "explainer-corporate": { titles: explainerTitles, tags: ["Explainer", "Storytelling", "Illustration"], software: ["After Effects", "Illustrator"] },
-  "3d-product": { titles: ["Smartwatch CGI Spot", "Perfume Bottle Film", "Earbuds Exploded View", "Glass Abstract Loop", "Gaming Controller Reveal"], tags: ["3D", "CGI", "Lighting"], software: ["Cinema 4D", "Redshift", "Blender"] },
+  "3d-product": { titles: threeDTitles, tags: ["3D", "CGI", "Lighting"], software: ["Cinema 4D", "Redshift", "Blender"] },
 };
 
 const slugify = (s: string) => s.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
@@ -98,6 +99,7 @@ export const projects: Project[] = categories.flatMap((cat) =>
     ...(socialAdFrame(slugify(title)) ? { thumbnail: socialAdFrame(slugify(title)) } : {}),
     ...(socialAdVideo(slugify(title)) ? { video: socialAdVideo(slugify(title)) } : {}),
     ...(cat.slug === "explainer-corporate" ? explainerMedia(slugify(title)) : {}),
+    ...(cat.slug === "3d-product" && threeDVideo(slugify(title)) ? { video: threeDVideo(slugify(title)), thumbnail: threeDFrame(slugify(title)) } : {}),
     tags: seed[cat.slug]?.tags ?? [],
     description: `${title} — a ${cat.title.toLowerCase()} piece focused on rhythm, clarity and impact.`,
     overview: `${title} was created to show how motion can turn a static idea into a memorable moment. The goal: communicate the message in seconds and leave a lasting impression.`,
@@ -108,6 +110,7 @@ export const projects: Project[] = categories.flatMap((cat) =>
     ...(socialCopy[slugify(title)] ?? {}),
     software: seed[cat.slug]?.software ?? [],
     ...(cat.slug === "explainer-corporate" ? explainerCopy[slugify(title)] ?? {} : {}),
+    ...(cat.slug === "3d-product" ? threeDCopy[slugify(title)] ?? {} : {}),
     concept: pi % 2 === 1,
     year: String(2026 - (pi % 3)),
   })),
