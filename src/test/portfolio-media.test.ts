@@ -51,6 +51,16 @@ describe("Portfolio media", () => {
     }
   });
 
+  it("fills every 3D card with a video and drops Glass Abstract Loop", () => {
+    const threeD = getProjects("3d-product");
+    expect(threeD).toHaveLength(6);
+    expect(threeD.some((p) => p.slug === "glass-abstract-loop")).toBe(false);
+    for (const p of threeD) {
+      expect(p.video).toContain(`td-${p.slug}.mp4`);
+      expect(p.thumbnail).toContain(`td-${p.slug}-frame.jpg`);
+    }
+  });
+
   it("omits the removed Brand & Logo labels", () => {
     for (const project of getProjects("brand-logo")) {
       expect(project.tags).toEqual([]);
