@@ -6,7 +6,7 @@
 # Homepage polish
 - [x] Show category cover pictures clearly and refine the work section hierarchy.
 - [x] Improve the opening section proportions while preserving the animated logo.
-- [ ] Verify homepage navigation and pictures at desktop and phone widths.
+- [x] Verify homepage navigation and pictures at desktop and phone widths.
 
 # Click-to-play video presentation
 - [x] Remove the Brand & Logo project labels and native video controls.
