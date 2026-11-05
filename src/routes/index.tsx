@@ -275,9 +275,9 @@ function Portfolio() {
             <a className="nav-link" href="#work">Work</a>
             <a className="nav-link" href="#contact">Contact</a>
           </div>
-          <a href="#contact" className="cta-glow hidden rounded-full bg-primary px-5 py-3 text-xs font-bold uppercase text-primary-foreground md:block">
-            Start a project
-          </a>
+          <Button asChild className="cta-glow hidden rounded-full px-5 text-xs font-bold uppercase md:inline-flex">
+            <a href="#contact">Start a project</a>
+          </Button>
           <Button variant="ghost" size="icon" className="grid size-10 place-items-center rounded-full border border-border md:hidden" onClick={() => setMenuOpen((open) => !open)} aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen}>
             {menuOpen ? <X size={18} /> : <Menu size={18} />}
           </Button>
@@ -291,13 +291,14 @@ function Portfolio() {
         )}
       </header>
 
-      <section className="hero-stage relative min-h-[100svh] overflow-hidden px-5 pb-8 pt-28 md:px-10 md:pb-10 md:pt-32">
+      <section className="hero-stage home-hero relative overflow-hidden px-5 pb-8 pt-28 md:px-10 md:pb-10 md:pt-32">
+        <h1 className="sr-only">Ultimate Visual — Motion Graphics Designer</h1>
         <div className="hero-scan" aria-hidden="true" />
         <div className="hero-noise" aria-hidden="true" />
         <div className="hero-bg-logo" aria-hidden="true">
           <img src={logoAsset.url} alt="" width={1254} height={1254} />
         </div>
-        <div className="hero-foreground relative z-10 mx-auto flex min-h-[calc(100svh-9rem)] max-w-7xl flex-col justify-between">
+        <div className="hero-foreground relative z-10 mx-auto flex max-w-7xl flex-col justify-between gap-6">
           <div className="flex items-center justify-between font-mono text-[10px] uppercase text-muted-foreground md:text-xs">
             <span className="hero-meta">Motion graphics designer</span>
           </div>
@@ -311,7 +312,7 @@ function Portfolio() {
             </div>
             <div className="hero-crosshair hero-crosshair-left" aria-hidden="true" /><div className="hero-crosshair hero-crosshair-right" aria-hidden="true" />
           </div>
-          <div className="flex items-end justify-between gap-6">
+          <div className="hero-bottom flex flex-wrap items-end justify-between gap-6">
             <p className="hero-copy max-w-sm text-base leading-relaxed text-muted-foreground md:text-lg">Turning imagination into cinematic motion, one frame at a time.</p>
             <a href="#work" className="group flex shrink-0 items-center gap-3 text-xs font-semibold uppercase">Explore work<span className="grid size-11 place-items-center rounded-full border border-border transition-colors group-hover:bg-primary group-hover:text-primary-foreground"><ArrowDown size={17} /></span></a>
           </div>
@@ -328,14 +329,16 @@ function Portfolio() {
         </div>
       </div>
 
-      <section id="work" className="px-5 py-24 md:px-10 md:py-36">
+      <section id="work" className="home-work scroll-mt-28 px-5 py-16 md:px-10 md:py-24">
         <div className="mx-auto max-w-7xl">
-          <div data-reveal="mask" className="reveal-mask mb-14 flex items-end justify-between border-b border-border pb-6 md:mb-20">
+          <div data-reveal="mask" className="reveal-mask mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-border pb-6 md:mb-12">
             <div>
-              <p className="section-label">01 / Selected work</p>
+              <p className="section-label">Selected work</p>
               <h2 className="mt-4 text-4xl font-semibold md:text-6xl">Frames that move.</h2>
             </div>
-            <span className="hidden font-mono text-xs text-muted-foreground md:block">2024—2026</span>
+            <Button asChild variant="outline" className="rounded-full font-mono text-xs uppercase">
+              <a href="#contact">Let’s collaborate <ArrowDown className="-rotate-45" /></a>
+            </Button>
           </div>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {categories.map((category, index) => <CategoryCard key={category.slug} category={category} index={index} />)}
