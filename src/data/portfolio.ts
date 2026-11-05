@@ -1,6 +1,6 @@
 // Central portfolio data — edit this file to add, replace or remove work.
 // Swap `cover` / `thumbnail` with any imported image, and set `video` to an mp4 URL.
-import orbit from "@/assets/project-orbit.jpg";
+import orbit from "@/assets/cover-3d.jpg";
 import pulse from "@/assets/project-pulse.jpg";
 import explainerCover from "@/assets/ec-company-vision-film-frame.jpg.asset.json";
 import coverSocial from "@/assets/cover-social.jpg";
